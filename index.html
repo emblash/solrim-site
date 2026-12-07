@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solrim — 24-Hour Solar Calendar for iPhone</title>
+  <meta
+    name="description"
+    content="Solrim is a 24-hour solar and lunar calendar timepiece for iPhone. 100% local, zero tracking, no accounts."
+  />
+  <style>
+    :root {
+      --bg: #060e1b;
+      --surface: #0c1729;
+      --border: rgba(255, 255, 255, 0.12);
+      --text-primary: #f8fafc;
+      --text-secondary: #b8c7dc;
+      --text-muted: #7c90ac;
+      --accent: #f59e0b;
+      --wake: #7dd3fc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+        Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 20px 72px;
+    }
+
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    header {
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 36px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .lead {
+      color: var(--text-secondary);
+      font-size: 15.5px;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      margin-top: 20px;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    nav a {
+      color: var(--wake);
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 24px;
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-top: 18px;
+      margin-bottom: 6px;
+    }
+
+    p {
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      margin-bottom: 12px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      margin: 10px 0 12px 18px;
+      color: var(--text-secondary);
+      font-size: 14.5px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .highlight {
+      border-left: 2px solid var(--accent);
+      padding-left: 14px;
+      margin: 14px 0 18px;
+      color: var(--text-primary);
+      font-size: 15px;
+    }
+
+    .contact-link {
+      display: inline-block;
+      margin-top: 6px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+    }
+
+    .contact-link:hover {
+      text-decoration: underline;
+    }
+
+    .meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 16px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      margin-top: 36px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">Solrim for iOS</div>
+      <h1>Your day, framed by natural light.</h1>
+      <p class="lead">
+        A 24-hour solar and lunar calendar timepiece built to run strictly on your iPhone—with
+        zero accounts, zero servers, and zero tracking.
+      </p>
+      <nav aria-label="Page sections">
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#support">Support</a>
+      </nav>
+    </header>
+
+    <section id="privacy">
+      <h2>Privacy Policy</h2>
+      <p class="highlight">
+        <strong>Solrim does not collect, store, share, or sell any personal data.</strong>
+        Everything happens locally on your device.
+      </p>
+
+      <h3>No Accounts, Servers, or Tracking</h3>
+      <p>
+        Solrim does not require registration and does not operate a backend server.
+        The app contains no third-party analytics SDKs, no advertising frameworks, and
+        no behavioral tracking of any kind.
+      </p>
+
+      <h3>On-Device Permissions</h3>
+      <p>
+        Solrim requests optional iOS system permissions strictly to power local
+        features on your iPhone:
+      </p>
+      <ul>
+        <li>
+          <strong>Location (When In Use):</strong> Used solely on-device to calculate
+          exact local sunrise, sunset, twilight elevation, and lunar phase for your
+          coordinates. Your location never leaves your phone.
+        </li>
+        <li>
+          <strong>Apple Calendar:</strong> Optional two-way access through Apple's
+          EventKit framework so Solrim can display and edit your existing device
+          calendars on the 24-hour dial. Calendar data stays strictly on your device
+          and your chosen calendar provider (such as iCloud).
+        </li>
+        <li>
+          <strong>Notifications:</strong> Used solely to schedule local on-device
+          reminders and optional sunrise/sunset alerts through iOS.
+        </li>
+      </ul>
+
+      <h3>Local Storage &amp; Deletion</h3>
+      <p>
+        Your preferences, sleep window settings, and local reminders are stored only in
+        your iPhone's local app storage. Deleting Solrim removes all locally stored
+        app data from your device.
+      </p>
+
+      <h3>Changes to This Policy</h3>
+      <p>
+        If this policy is ever updated, the revised version will be posted on this page
+        with an updated effective date.
+      </p>
+
+      <p class="meta">Effective date: December 2026</p>
+    </section>
+
+    <section id="support">
+      <h2>Support</h2>
+      <p>
+        Need help with Apple Calendar sync, notifications, widgets, or anything else in
+        Solrim? Send a message directly and include your iPhone model and iOS version
+        if you are reporting a bug.
+      </p>
+      <a class="contact-link" href="mailto:feedback@solrim.app">
+        feedback@solrim.app
+      </a>
+      <p class="meta">
+        Note: Solrim runs completely offline. Support emails are used only to respond
+        to your inquiry and are never shared with third parties.
+      </p>
+    </section>
+
+    <footer>
+      &copy; 2026 Solrim
+    </footer>
+  </main>
+</body>
+</html>
