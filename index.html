@@ -2,195 +2,464 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Solrim — 24-Hour Solar Calendar for iPhone</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Solrim — 24-Hour Solar &amp; Lunar Calendar for iPhone</title>
   <meta
     name="description"
-    content="Solrim is a 24-hour solar and lunar calendar timepiece for iPhone. 100% local, zero tracking, no accounts."
+    content="Solrim frames your day around natural light. A 24-hour solar and lunar calendar timepiece for iPhone with two-way Apple Calendar sync, zero accounts, and zero tracking."
   />
-  <style>
-    :root {
-      --bg: #060e1b;
-      --surface: #0c1729;
-      --border: rgba(255, 255, 255, 0.12);
-      --text-primary: #f8fafc;
-      --text-secondary: #b8c7dc;
-      --text-muted: #7c90ac;
-      --accent: #f59e0b;
-      --wake: #7dd3fc;
-    }
+  <link rel="canonical" href="https://solrim.app/" />
+  <meta name="theme-color" content="#050812" />
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Solrim" />
+  <meta property="og:title" content="Solrim — 24-Hour Solar &amp; Lunar Calendar for iPhone" />
+  <meta
+    property="og:description"
+    content="A 24-hour solar and lunar calendar timepiece for iPhone. Live Alpine atmosphere, two-way Apple Calendar sync, 100% on-device."
+  />
+  <meta property="og:url" content="https://solrim.app/" />
+  <!-- Uncomment when you add a 1200x630 social preview image to assets/og-image.png -->
+  <!-- <meta property="og:image" content="https://solrim.app/assets/og-image.png" /> -->
 
-    html {
-      scroll-behavior: smooth;
-    }
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Solrim — 24-Hour Solar &amp; Lunar Calendar for iPhone" />
+  <meta
+    name="twitter:description"
+    content="Your day, framed by natural light. 100% local on iPhone with zero accounts and zero tracking."
+  />
+  <!-- <meta name="twitter:image" content="https://solrim.app/assets/og-image.png" /> -->
 
-    body {
-      background-color: var(--bg);
-      color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
-        Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-      padding: 48px 20px 72px;
-    }
+  <!-- Inline SVG Favicon (replace or supplement with assets/apple-touch-icon.png once ready) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2308111E'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%231D2D49' stroke-width='5'/%3E%3Cpath d='M 11 32 A 21 21 0 0 1 53 32' fill='none' stroke='%23FFE799' stroke-width='5.5' stroke-linecap='round'/%3E%3Cpath d='M 11 32 A 21 21 0 0 0 18 47' fill='none' stroke='%23F59E42' stroke-width='4.5' stroke-linecap='round'/%3E%3Cline x1='32' y1='20' x2='32' y2='9' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='11' r='3.5' fill='%23FFFFFF' stroke='%2308111E' stroke-width='1.5'/%3E%3C/svg%3E"
+  />
 
-    main {
-      max-width: 680px;
-      margin: 0 auto;
-    }
+  <link rel="stylesheet" href="styles.css" />
 
-    header {
-      padding-bottom: 28px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 36px;
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Solrim",
+      "operatingSystem": "iOS",
+      "applicationCategory": "ProductivityApplication",
+      "description": "A 24-hour solar and lunar calendar timepiece for iPhone with live Alpine atmosphere, two-way Apple Calendar sync, zero accounts, and zero tracking.",
+      "url": "https://solrim.app/"
     }
-
-    .eyebrow {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
-    h1 {
-      font-size: 32px;
-      font-weight: 300;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      margin-bottom: 10px;
-    }
-
-    .lead {
-      color: var(--text-secondary);
-      font-size: 15.5px;
-    }
-
-    nav {
-      display: flex;
-      gap: 20px;
-      margin-top: 20px;
-      font-size: 13.5px;
-      font-weight: 500;
-    }
-
-    nav a {
-      color: var(--wake);
-      text-decoration: none;
-    }
-
-    nav a:hover {
-      text-decoration: underline;
-    }
-
-    section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 26px 24px;
-      margin-bottom: 22px;
-    }
-
-    h2 {
-      font-size: 19px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      margin-bottom: 14px;
-    }
-
-    h3 {
-      font-size: 14.5px;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-top: 18px;
-      margin-bottom: 6px;
-    }
-
-    p {
-      color: var(--text-secondary);
-      font-size: 14.5px;
-      margin-bottom: 12px;
-    }
-
-    p:last-child {
-      margin-bottom: 0;
-    }
-
-    ul {
-      margin: 10px 0 12px 18px;
-      color: var(--text-secondary);
-      font-size: 14.5px;
-    }
-
-    li {
-      margin-bottom: 8px;
-    }
-
-    strong {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    .highlight {
-      border-left: 2px solid var(--accent);
-      padding-left: 14px;
-      margin: 14px 0 18px;
-      color: var(--text-primary);
-      font-size: 15px;
-    }
-
-    .contact-link {
-      display: inline-block;
-      margin-top: 6px;
-      color: var(--accent);
-      font-weight: 600;
-      font-size: 15px;
-      text-decoration: none;
-    }
-
-    .contact-link:hover {
-      text-decoration: underline;
-    }
-
-    .meta {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-top: 16px;
-    }
-
-    footer {
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 12.5px;
-      margin-top: 36px;
-    }
-  </style>
+  </script>
 </head>
 <body>
-  <main>
-    <header>
-      <div class="eyebrow">Solrim for iOS</div>
-      <h1>Your day, framed by natural light.</h1>
-      <p class="lead">
-        A 24-hour solar and lunar calendar timepiece built to run strictly on your iPhone—with
-        zero accounts, zero servers, and zero tracking.
-      </p>
-      <nav aria-label="Page sections">
-        <a href="#privacy">Privacy Policy</a>
+  <div id="top" class="hero-stage">
+    <!-- Living Alpine Horizon Backdrop -->
+    <div class="sky-backdrop" aria-hidden="true">
+      <svg
+        id="alpine-svg"
+        class="alpine-svg"
+        viewBox="0 0 393 852"
+        preserveAspectRatio="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="852" gradientUnits="userSpaceOnUse">
+            <stop id="skyStop0" offset="0%" stop-color="#0B162C" />
+            <stop id="skyStop1" offset="48%" stop-color="#162849" />
+            <stop id="skyStop2" offset="76%" stop-color="#263B5E" />
+            <stop id="skyStop3" offset="100%" stop-color="#263B5E" />
+          </linearGradient>
+
+          <radialGradient id="sunScatterGrad" cx="50%" cy="50%" r="50%">
+            <stop id="scatterStop0" offset="0%" stop-color="#F5B869" stop-opacity="0" />
+            <stop id="scatterStop1" offset="45%" stop-color="#F5B869" stop-opacity="0" />
+            <stop id="scatterStop2" offset="100%" stop-color="#F5B869" stop-opacity="0" />
+          </radialGradient>
+
+          <radialGradient id="sunCoronaGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFFDF5" stop-opacity="0.95" />
+            <stop id="sunCoronaMid" offset="34%" stop-color="#F5B869" stop-opacity="0.48" />
+            <stop id="sunCoronaEdge" offset="100%" stop-color="#F5B869" stop-opacity="0" />
+          </radialGradient>
+
+          <radialGradient id="moonHaloGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(220, 235, 255, 0.34)" />
+            <stop offset="55%" stop-color="rgba(148, 184, 232, 0.1)" />
+            <stop offset="100%" stop-color="rgba(148, 184, 232, 0)" />
+          </radialGradient>
+
+          <radialGradient id="auroraPrimary" cx="42%" cy="48%" r="50%">
+            <stop id="auroraP0" offset="0%" stop-color="#34D399" stop-opacity="0.22" />
+            <stop id="auroraP1" offset="48%" stop-color="#10B981" stop-opacity="0.09" />
+            <stop id="auroraP2" offset="100%" stop-color="#065F46" stop-opacity="0" />
+          </radialGradient>
+
+          <radialGradient id="auroraSecondary" cx="66%" cy="40%" r="48%">
+            <stop id="auroraS0" offset="0%" stop-color="#2DD4BF" stop-opacity="0.16" />
+            <stop id="auroraS1" offset="54%" stop-color="#0EA5E9" stop-opacity="0.06" />
+            <stop id="auroraS2" offset="100%" stop-color="#1E3A8A" stop-opacity="0" />
+          </radialGradient>
+
+          <linearGradient id="meteorFade" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#E6F2FF" stop-opacity="0" />
+            <stop offset="68%" stop-color="#E6F2FF" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1" />
+          </linearGradient>
+
+          <linearGradient id="farRimGrad" x1="0" y1="0" x2="393" y2="0" gradientUnits="userSpaceOnUse">
+            <stop id="farRim0" offset="0%" stop-color="#CFE4FF" stop-opacity="0" />
+            <stop id="farRim1" offset="50%" stop-color="#DCEEFF" stop-opacity="0" />
+            <stop id="farRim2" offset="100%" stop-color="#CFE4FF" stop-opacity="0" />
+          </linearGradient>
+
+          <linearGradient id="midRimGrad" x1="0" y1="0" x2="393" y2="0" gradientUnits="userSpaceOnUse">
+            <stop id="midRim0" offset="0%" stop-color="#CFE4FF" stop-opacity="0" />
+            <stop id="midRim1" offset="50%" stop-color="#DCEEFF" stop-opacity="0" />
+            <stop id="midRim2" offset="100%" stop-color="#CFE4FF" stop-opacity="0" />
+          </linearGradient>
+
+          <linearGradient id="nearRimGrad" x1="0" y1="0" x2="393" y2="0" gradientUnits="userSpaceOnUse">
+            <stop id="nearRim0" offset="0%" stop-color="#CFE4FF" stop-opacity="0" />
+            <stop id="nearRim1" offset="50%" stop-color="#E4F2FF" stop-opacity="0" />
+            <stop id="nearRim2" offset="100%" stop-color="#CFE4FF" stop-opacity="0" />
+          </linearGradient>
+
+          <linearGradient id="fgRimGrad" x1="0" y1="0" x2="393" y2="0" gradientUnits="userSpaceOnUse">
+            <stop id="fgRim0" offset="0%" stop-color="#CFE4FF" stop-opacity="0" />
+            <stop id="fgRim1" offset="50%" stop-color="#DCEEFF" stop-opacity="0" />
+            <stop id="fgRim2" offset="100%" stop-color="#CFE4FF" stop-opacity="0" />
+          </linearGradient>
+
+          <radialGradient id="lunarBounceGrad" cx="50%" cy="50%" r="50%">
+            <stop id="bounceStop0" offset="0%" stop-color="#9BC4F0" stop-opacity="0" />
+            <stop id="bounceStop1" offset="60%" stop-color="#6D97C7" stop-opacity="0" />
+            <stop offset="100%" stop-color="#4A6B94" stop-opacity="0" />
+          </radialGradient>
+
+          <clipPath id="nearTerrainClip">
+            <rect x="-1400" y="590" width="3200" height="290" />
+          </clipPath>
+        </defs>
+
+        <!-- Sky Vertical Ramp -->
+        <rect x="-1600" y="-200" width="3600" height="1100" fill="url(#skyGrad)" />
+
+        <!-- Elliptical Solar Scatter -->
+        <ellipse
+          id="sunScatter"
+          cx="196.5"
+          cy="590"
+          rx="230"
+          ry="272"
+          fill="url(#sunScatterGrad)"
+        />
+
+        <!-- Constellations & Field Stars -->
+        <g id="starsGroup" opacity="0"></g>
+        <g id="starGlintGroup" opacity="0"></g>
+
+        <!-- Transient Aurora Wash (night only) -->
+        <g id="auroraGroup" opacity="0">
+          <ellipse cx="140" cy="180" rx="220" ry="135" fill="url(#auroraPrimary)" />
+          <ellipse cx="268" cy="148" rx="195" ry="120" fill="url(#auroraSecondary)" />
+        </g>
+
+        <!-- Occasional Shooting Star (night only) -->
+        <g id="meteorGroup" opacity="0">
+          <line x1="0" y1="0" x2="72" y2="0" stroke="url(#meteorFade)" stroke-width="1.4" stroke-linecap="round" />
+          <circle cx="72" cy="0" r="1.35" fill="#FFFFFF" />
+        </g>
+
+        <!-- True Geo-Moon -->
+        <g id="moonGroup">
+          <circle id="moonHalo" cx="196.5" cy="240" r="42" fill="url(#moonHaloGrad)" opacity="0" />
+          <circle id="moonEarthshine" cx="196.5" cy="240" r="13.5" fill="#D7E8FF" opacity="0" />
+          <path id="moonLit" d="" fill="#F4F8FF" opacity="0" />
+        </g>
+
+        <!-- Sun Disc & Corona -->
+        <g id="sunGroup" opacity="0">
+          <circle id="sunCorona" cx="196.5" cy="240" r="52" fill="url(#sunCoronaGrad)" />
+          <circle id="sunDisc" cx="196.5" cy="240" r="14.5" fill="#FFFDF4" />
+        </g>
+
+        <!-- Plane 3: Far Alpine Peaks & Sunlit Facets -->
+        <g id="farPeaksLayer">
+          <path id="farPeaksFill" fill="#1C2D49" />
+          <g id="farFacetsGroup" opacity="0.48"></g>
+          <path id="farPeaksRim" fill="none" stroke="url(#farRimGrad)" stroke-width="1.1" />
+        </g>
+
+        <!-- Plane 4: Daytime Birds & Mid-Ridge Pine -->
+        <g id="birdsGroup" opacity="0"></g>
+        <g id="foliageMidGroup"></g>
+
+        <!-- Plane 5: Mid Mountain Ridge -->
+        <g id="midRidgeLayer">
+          <path id="midRidgeFill" fill="#132037" />
+          <path id="midRidgeRim" fill="none" stroke="url(#midRimGrad)" stroke-width="1.25" />
+        </g>
+
+        <!-- Plane 6: Near-Ridge Pine -->
+        <g id="foliageNearGroup"></g>
+
+        <!-- Plane 7: Near Timberline Ridge & Subtle Lunar Bounce -->
+        <g id="nearRidgeLayer">
+          <path id="nearRidgeFill" fill="#0D1728" />
+          <g clip-path="url(#nearTerrainClip)">
+            <ellipse
+              id="lunarBounce"
+              cx="196.5"
+              cy="630"
+              rx="180"
+              ry="110"
+              fill="url(#lunarBounceGrad)"
+            />
+          </g>
+          <path id="nearRidgeRim" fill="none" stroke="url(#nearRimGrad)" stroke-width="1.35" />
+        </g>
+
+        <!-- Plane 8: Closest Foreground Pine -->
+        <g id="foliageFgGroup"></g>
+
+        <!-- Plane 9: Foreground Stage -->
+        <g id="foregroundLayer">
+          <path id="foregroundFill" fill="#080F1B" />
+          <path id="foregroundRim" fill="none" stroke="url(#fgRimGrad)" stroke-width="1.1" />
+        </g>
+      </svg>
+      <div class="hero-bottom-seam"></div>
+    </div>
+
+    <!-- Top Navigation -->
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="Solrim home">SOLRIM</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#features">Overview</a>
+        <a href="#privacy">Privacy</a>
         <a href="#support">Support</a>
       </nav>
     </header>
 
-    <section id="privacy">
-      <h2>Privacy Policy</h2>
-      <p class="highlight">
+    <!-- Hero Content + Live Interactive Dial -->
+    <section class="hero-content" aria-label="Solrim preview">
+      <div class="hero-copy">
+        <p class="eyebrow">SOLRIM FOR IPHONE</p>
+        <h1>Your day, framed by natural light.</h1>
+        <p class="hero-lead">
+          A 24-hour solar and lunar calendar timepiece that maps your Apple Calendar
+          onto daylight, twilight, and night—strictly on your device.
+        </p>
+
+        <div class="cta-row">
+          <a
+            id="primary-cta"
+            class="cta-button"
+            href="#app-store"
+            aria-label="Download Solrim on the App Store"
+          >
+            <svg class="apple-mark" width="16" height="19" viewBox="0 0 16 19" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M13.14 10.03c-.02-2.06 1.68-3.05 1.76-3.1-.96-1.4-2.45-1.59-2.98-1.61-1.26-.13-2.48.75-3.12.75-.65 0-1.64-.73-2.7-.71-1.38.02-2.66.81-3.37 2.05-1.45 2.51-.37 6.23 1.03 8.27.69 1 1.51 2.12 2.59 2.08 1.04-.04 1.44-.67 2.7-.67 1.25 0 1.61.67 2.71.65 1.12-.02 1.83-1.01 2.51-2.01.79-1.15 1.12-2.27 1.14-2.33-.03-.01-2.24-.86-2.27-3.37ZM11.07 3.92c.57-.7.96-1.66.85-2.63-.82.03-1.83.55-2.42 1.24-.52.61-.99 1.6-.86 2.54.92.07 1.86-.46 2.43-1.15Z"
+              />
+            </svg>
+            <span id="primary-cta-label">Coming Soon on the App Store</span>
+          </a>
+        </div>
+
+        <p class="hero-trust">100% local on iOS &middot; Zero accounts &middot; Zero tracking</p>
+      </div>
+
+      <!-- Interactive 24h Dial Replica -->
+      <div class="dial-stage">
+        <div class="dial-top-readout">
+          <div id="today-eyebrow" class="today-eyebrow">TODAY</div>
+          <div id="daylight-status" class="daylight-status">&nbsp;</div>
+        </div>
+
+        <div
+          id="dial-interactive"
+          class="dial-shell"
+          role="slider"
+          tabindex="0"
+          aria-label="Interactive 24-hour solar dial preview. Drag around the ring or press arrow keys to scrub through the day."
+          aria-valuemin="0"
+          aria-valuemax="1440"
+          aria-valuenow="720"
+        >
+          <svg
+            id="dial-svg"
+            class="dial-svg"
+            viewBox="0 0 340 340"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <radialGradient id="dialHubFocusGlow" cx="50%" cy="50%" r="50%">
+                <stop id="hubGlow0" offset="0%" stop-color="#60A5FA" stop-opacity="0.21" />
+                <stop id="hubGlow1" offset="62%" stop-color="#60A5FA" stop-opacity="0.09" />
+                <stop id="hubGlow2" offset="100%" stop-color="#60A5FA" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- Backing disc -->
+            <circle id="dialBacking" cx="170" cy="170" r="139.7" fill="rgba(6, 11, 22, 0.42)" stroke="rgba(255, 255, 255, 0.14)" stroke-width="1" />
+
+            <!-- Static solar geometry (rebuilt per day) -->
+            <g id="dialStaticLayer"></g>
+
+            <!-- Sample calendar arcs & reminder dot -->
+            <g id="dialScheduleLayer"></g>
+
+            <!-- Color-matched hub aperture when focused on a sample item -->
+            <g id="dialHubGlowGroup" opacity="0">
+              <circle cx="170" cy="170" r="78" fill="url(#dialHubFocusGlow)" />
+              <circle id="hubGlowRing" cx="170" cy="170" r="76.4" fill="none" stroke="#60A5FA" stroke-width="0.95" opacity="0.34" />
+            </g>
+
+            <!-- Wake/sleep ring -->
+            <g id="dialWakeLayer"></g>
+
+            <!-- Real-now ghost marker when scrubbing manually -->
+            <g id="dialRealNowGroup" opacity="0"></g>
+
+            <!-- Active needle or inspecting loupe reticle -->
+            <g id="dialNeedleGroup"></g>
+          </svg>
+
+          <!-- Center Hub -->
+          <div id="dial-hub" class="dial-hub" aria-live="polite">
+            <div id="hub-clock-view" class="hub-view">
+              <div class="hub-sync-row">
+                <span id="hub-live-dot" class="hub-live-dot"></span>
+                <span id="hub-eyebrow" class="hub-eyebrow">NOW</span>
+              </div>
+              <div id="hub-clock" class="hub-clock">12:00</div>
+              <div id="hub-sub" class="hub-sub"></div>
+            </div>
+
+            <div id="hub-solar-view" class="hub-view is-hidden">
+              <div id="solar-countdown-eyebrow" class="hub-eyebrow hub-eyebrow-gold">SUNSET IN</div>
+              <div id="solar-countdown-primary" class="hub-solar-primary">3h 20m</div>
+              <div id="solar-countdown-secondary" class="hub-solar-secondary">at 16:30</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dial-footer">
+          <div id="astro-whisper" class="astro-whisper">&nbsp;</div>
+          <div class="dial-footer-slot">
+            <div id="solar-times-row" class="solar-times-row">
+              <span id="sunrise-readout">&uarr; 07:30</span>
+              <span class="dot-sep">&middot;</span>
+              <span id="sunset-readout">&darr; 16:20</span>
+            </div>
+
+            <button id="return-now-btn" type="button" class="now-return-pill is-hidden">
+              <span id="now-arrow-left" class="now-arrow is-hidden">&larr;</span>
+              <span class="now-dot"></span>
+              <span class="now-label">NOW</span>
+              <span class="now-sep">&middot;</span>
+              <span id="now-clock-readout" class="now-clock">12:00</span>
+              <span id="now-arrow-right" class="now-arrow is-hidden">&rarr;</span>
+            </button>
+          </div>
+          <p class="dial-hint">Drag the rim to scrub the sky &middot; Tap center for countdown</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Editorial Body -->
+  <main class="page-main">
+    <section id="features" class="spec-section" aria-labelledby="features-heading">
+      <div class="section-header">
+        <p class="eyebrow">DESIGNED AS AN INSTRUMENT</p>
+        <h2 id="features-heading">Everything in one 24-hour frame.</h2>
+      </div>
+
+      <ol class="spec-list">
+        <li class="spec-item">
+          <span class="spec-num" aria-hidden="true">01</span>
+          <div class="spec-body">
+            <h3>24-hour solar geometry</h3>
+            <p>
+              The outer ring continuously shifts in hue and weight from deep night through
+              nautical and civil twilight to golden hour and midday. Sunrise and sunset ticks,
+              past-hour dimming, a dashed wake/sleep window, and a swipe-up day magnifier keep
+              the full day legible at a glance.
+            </p>
+          </div>
+        </li>
+
+        <li class="spec-item">
+          <span class="spec-num" aria-hidden="true">02</span>
+          <div class="spec-body">
+            <h3>Living Alpine atmosphere &amp; clean static themes</h3>
+            <p>
+              Real-time solar elevation drives layered mountain silhouettes, sunlit peak facets,
+              Northern Hemisphere constellations, true lunar phase illumination, directional
+              moonlight along ridge crests, and elevation-gated aurora, meteors, and birds.
+              Switch anytime to <strong>Dark Clean</strong> or <strong>High Contrast</strong>.
+            </p>
+          </div>
+        </li>
+
+        <li class="spec-item">
+          <span class="spec-num" aria-hidden="true">03</span>
+          <div class="spec-body">
+            <h3>Two-way Apple Calendar, natively</h3>
+            <p>
+              Connect your existing iOS calendars through Apple&rsquo;s EventKit framework.
+              Overlapping events stack cleanly onto concentric lanes, all-day and multi-day
+              events sit unobtrusively above the dial, and local reminders mark exact moments
+              in daylight or twilight.
+            </p>
+          </div>
+        </li>
+
+        <li class="spec-item">
+          <span class="spec-num" aria-hidden="true">04</span>
+          <div class="spec-body">
+            <h3>Zero infrastructure by design</h3>
+            <p>
+              Solrim runs completely offline on your iPhone. There is no account creation, no
+              remote server, no analytics SDK, and no background telemetry. Your coordinates
+              and schedule never leave your device.
+            </p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!--
+      ========================================================================
+      WIDGETS SHOWCASE (Ready when your iOS widgets & screenshots are shipped)
+      1. Drop your widget PNGs into /assets/ (e.g., widget-small.png, widget-medium.png)
+      2. Uncomment the section below and commit to GitHub.
+      ========================================================================
+    <section id="widgets" class="widgets-section" aria-labelledby="widgets-heading">
+      <div class="section-header">
+        <p class="eyebrow">HOME &amp; LOCK SCREEN</p>
+        <h2 id="widgets-heading">Natural light at a glance.</h2>
+      </div>
+      <div class="widgets-grid">
+        <figure class="widget-frame">
+          <img src="assets/widget-small.png" alt="Solrim small Home Screen widget showing the 24-hour solar dial" loading="lazy" />
+          <figcaption>Small solar dial</figcaption>
+        </figure>
+        <figure class="widget-frame">
+          <img src="assets/widget-medium.png" alt="Solrim medium Home Screen widget showing upcoming calendar events and daylight remaining" loading="lazy" />
+          <figcaption>Medium dial &amp; upcoming schedule</figcaption>
+        </figure>
+      </div>
+    </section>
+    -->
+
+    <section id="privacy" class="glass-panel" aria-labelledby="privacy-heading">
+      <h2 id="privacy-heading">Privacy Policy</h2>
+      <p class="policy-callout">
         <strong>Solrim does not collect, store, share, or sell any personal data.</strong>
         Everything happens locally on your device.
       </p>
@@ -214,7 +483,7 @@
           coordinates. Your location never leaves your phone.
         </li>
         <li>
-          <strong>Apple Calendar:</strong> Optional two-way access through Apple's
+          <strong>Apple Calendar:</strong> Optional two-way access through Apple&rsquo;s
           EventKit framework so Solrim can display and edit your existing device
           calendars on the 24-hour dial. Calendar data stays strictly on your device
           and your chosen calendar provider (such as iCloud).
@@ -228,7 +497,7 @@
       <h3>Local Storage &amp; Deletion</h3>
       <p>
         Your preferences, sleep window settings, and local reminders are stored only in
-        your iPhone's local app storage. Deleting Solrim removes all locally stored
+        your iPhone&rsquo;s local app storage. Deleting Solrim removes all locally stored
         app data from your device.
       </p>
 
@@ -238,28 +507,35 @@
         with an updated effective date.
       </p>
 
-      <p class="meta">Effective date: December 2026</p>
+      <p class="panel-meta">Effective date: December 2026</p>
     </section>
 
-    <section id="support">
-      <h2>Support</h2>
+    <section id="support" class="glass-panel" aria-labelledby="support-heading">
+      <h2 id="support-heading">Support</h2>
       <p>
-        Need help with Apple Calendar sync, notifications, widgets, or anything else in
+        Need help with Apple Calendar sync, notifications, themes, or anything else in
         Solrim? Send a message directly and include your iPhone model and iOS version
         if you are reporting a bug.
       </p>
       <a class="contact-link" href="mailto:feedback@solrim.app">
         feedback@solrim.app
       </a>
-      <p class="meta">
+      <p class="panel-meta">
         Note: Solrim runs completely offline. Support emails are used only to respond
         to your inquiry and are never shared with third parties.
       </p>
     </section>
-
-    <footer>
-      &copy; 2026 Solrim
-    </footer>
   </main>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 Solrim</span>
+    <div class="footer-links">
+      <a href="#top">Top</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#support">Support</a>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
 </body>
 </html>
