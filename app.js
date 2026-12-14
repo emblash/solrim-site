@@ -6,8 +6,9 @@
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const HUB_AUTO_RESET_MS = 3000;
+  const USE_12_HOUR = true;
 
-  const DEMO_LAT = 48.0;
+  const DEMO_LAT = 40.7;
   const DEMO_WAKE_MIN = 7 * 60;
   const DEMO_SLEEP_MIN = 23 * 60;
 
@@ -357,11 +358,43 @@
     return Math.max(0, Math.min(1439, m));
   }
 
-  function formatClock(minute) {
+  function formatClockParts(minute) {
     const m = ((Math.round(minute) % 1440) + 1440) % 1440;
-    const hh = String(Math.floor(m / 60)).padStart(2, '0');
+    const h24 = Math.floor(m / 60);
     const mm = String(m % 60).padStart(2, '0');
-    return `${hh}:${mm}`;
+    if (USE_12_HOUR) {
+      const period = h24 >= 12 ? 'PM' : 'AM';
+      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+      return { time: `${h12}:${mm}`, period };
+    }
+    return { time: `${String(h24).padStart(2, '0')}:${mm}`, period: '' };
+  }
+
+  function formatClock(minute) {
+    const parts = formatClockParts(minute);
+    return parts.period ? `${parts.time} ${parts.period}` : parts.time;
+  }
+
+  function formatClockRange(startMin, endMin) {
+    if (!USE_12_HOUR) {
+      return `${formatClock(startMin)}\u2013${formatClock(endMin)}`;
+    }
+    const a = formatClockParts(startMin);
+    const b = formatClockParts(endMin);
+    if (a.period === b.period) {
+      return `${a.time}\u2013${b.time} ${b.period}`;
+    }
+    return `${a.time} ${a.period}\u2013${b.time} ${b.period}`;
+  }
+
+  function formatHourMark(hour) {
+    const w = ((hour % 24) + 24) % 24;
+    if (USE_12_HOUR) {
+      const suffix = w >= 12 ? 'P' : 'A';
+      const h12 = w % 12 === 0 ? 12 : w % 12;
+      return `${h12}${suffix}`;
+    }
+    return String(w).padStart(2, '0');
   }
 
   function formatDuration(totalMinutes) {
@@ -490,7 +523,7 @@
   const DIAL_SIZE = 340;
   const CX = DIAL_SIZE / 2;
   const CY = DIAL_SIZE / 2;
-  const OUTER_R = DIAL_SIZE * 0.415;
+  const OUTER_R = DIAL_SIZE * (USE_12_HOUR ? 0.39 : 0.415);
   const INNER_HUB_R = OUTER_R * DIAL_TOKENS.wakeRingRadius;
 
   function minuteToAngleDeg(minute) {
@@ -594,9 +627,7 @@
     fgRim1: document.getElementById('fgRim1'),
     fgRim2: document.getElementById('fgRim2'),
 
-    ctaBtn: document.getElementById('primary-cta'),
-    ctaLabel: document.getElementById('primary-cta-label'),
-
+    storeCtas: Array.from(document.querySelectorAll('[data-store-cta]')),
     todayEyebrow: document.getElementById('today-eyebrow'),
     daylightStatus: document.getElementById('daylight-status'),
     dialInteractive: document.getElementById('dial-interactive'),
@@ -618,6 +649,7 @@
     hubLiveDot: document.getElementById('hub-live-dot'),
     hubEyebrow: document.getElementById('hub-eyebrow'),
     hubClock: document.getElementById('hub-clock'),
+    hubClockPeriod: document.getElementById('hub-clock-period'),
     hubSub: document.getElementById('hub-sub'),
     solarCountdownEyebrow: document.getElementById('solar-countdown-eyebrow'),
     solarCountdownPrimary: document.getElementById('solar-countdown-primary'),
@@ -638,19 +670,24 @@
     themeColorMeta: document.querySelector('meta[name="theme-color"]'),
   };
 
-  function initCTA() {
-    if (APP_STORE_URL && APP_STORE_URL.trim().length > 0) {
-      el.ctaBtn.href = APP_STORE_URL.trim();
-      el.ctaBtn.target = '_blank';
-      el.ctaBtn.rel = 'noopener noreferrer';
-      el.ctaBtn.classList.remove('is-pending');
-      el.ctaLabel.textContent = 'Download on the App Store';
-    } else {
-      el.ctaBtn.removeAttribute('href');
-      el.ctaBtn.setAttribute('aria-disabled', 'true');
-      el.ctaBtn.classList.add('is-pending');
-      el.ctaLabel.textContent = 'Coming Soon on the App Store';
-    }
+  function initCTAs() {
+    const liveUrl = APP_STORE_URL && APP_STORE_URL.trim().length > 0 ? APP_STORE_URL.trim() : '';
+    el.storeCtas.forEach((btn) => {
+      const label = btn.querySelector('[data-store-cta-label]');
+      if (liveUrl) {
+        btn.href = liveUrl;
+        btn.target = '_blank';
+        btn.rel = 'noopener noreferrer';
+        btn.removeAttribute('aria-disabled');
+        btn.classList.remove('is-pending');
+        if (label) label.textContent = 'Download on the App Store';
+      } else {
+        btn.removeAttribute('href');
+        btn.setAttribute('aria-disabled', 'true');
+        btn.classList.add('is-pending');
+        if (label) label.textContent = 'Coming Soon on the App Store';
+      }
+    });
   }
 
   const pineNodes = [];
@@ -773,7 +810,7 @@
   function formatTodayEyebrow(date) {
     const weekday = date.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase();
     const month = date.toLocaleDateString('en-US', { month: 'short' }).toUpperCase();
-    return `TODAY  \u00B7  ${weekday} ${date.getDate()} ${month}`;
+    return `TODAY  \u00B7  ${weekday} ${month} ${date.getDate()}`;
   }
 
   function setTheme(nextTheme) {
@@ -895,16 +932,16 @@
       }));
 
       if (isCardinal) {
-        const lbl = polarToCartesian(CX, CY, OUTER_R * (isMidnight ? 1.13 : 1.115), deg);
+        const lbl = polarToCartesian(CX, CY, OUTER_R * (isMidnight ? 1.135 : 1.12), deg);
         const text = svgEl('text', {
           x: lbl.x.toFixed(2),
-          y: (lbl.y + 3.8).toFixed(2),
+          y: (lbl.y + (USE_12_HOUR ? 3.2 : 3.8)).toFixed(2),
           fill: isMidnight ? pal.textPrimary : pal.textSecondary,
-          'font-size': 11,
+          'font-size': USE_12_HOUR ? 9.5 : 11,
           'font-weight': 700,
           'text-anchor': 'middle',
         });
-        text.textContent = String(h).padStart(2, '0');
+        text.textContent = formatHourMark(h);
         el.dialStaticLayer.appendChild(text);
       }
     });
@@ -1343,7 +1380,13 @@
         : delta < 0
           ? pal.pastDeltaColor
           : pal.accent;
-    el.hubClock.textContent = formatClock(minute);
+
+    const clockParts = formatClockParts(minute);
+    el.hubClock.textContent = clockParts.time;
+    if (el.hubClockPeriod) {
+      el.hubClockPeriod.textContent = clockParts.period;
+      el.hubClockPeriod.classList.toggle('is-hidden', !clockParts.period);
+    }
 
     el.hubSub.innerHTML = '';
     if (primaryEvent) {
@@ -1353,7 +1396,7 @@
       t.textContent = primaryEvent.title;
       const w = document.createElement('div');
       w.className = 'hub-event-when';
-      const range = `${formatClock(primaryEvent.startMinute)}\u2013${formatClock(primaryEvent.endMinute)}`;
+      const range = formatClockRange(primaryEvent.startMinute, primaryEvent.endMinute);
       w.textContent = extra > 0 ? `${range} \u00B7 +${extra}` : range;
       el.hubSub.append(t, w);
     } else if (activeReminder) {
@@ -1744,7 +1787,7 @@
     scheduleBirds();
   }
 
-  initCTA();
+  initCTAs();
   initAlpineScene();
   syncAlpineViewport();
   initThemeSwitcher();

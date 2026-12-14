@@ -6,7 +6,7 @@
   <title>Solrim — 24-Hour Daylight Calendar for iPhone</title>
   <meta
     name="description"
-    content="See your calendar alongside daylight, twilight, and night on one 24-hour clock. Works offline on iPhone with Apple Calendar, six widgets, and no data collection."
+    content="A 24-hour calendar for iPhone that brings your schedule, daylight, and moon phases into one calm view. One-time purchase, works offline, no data collected."
   />
   <link rel="canonical" href="https://solrim.app/" />
   <meta name="theme-color" content="#050812" />
@@ -16,7 +16,7 @@
   <meta property="og:title" content="Solrim — 24-Hour Daylight Calendar for iPhone" />
   <meta
     property="og:description"
-    content="Your day, framed by natural light. Works offline on iPhone with Apple Calendar, six widgets, and no data collection."
+    content="Your day, framed by natural light. One-time purchase, works offline on iPhone with Apple Calendar and six widgets."
   />
   <meta property="og:url" content="https://solrim.app/" />
 
@@ -24,7 +24,7 @@
   <meta name="twitter:title" content="Solrim — 24-Hour Daylight Calendar for iPhone" />
   <meta
     name="twitter:description"
-    content="See your calendar alongside daylight, twilight, and night on one 24-hour clock. Works offline with no account needed."
+    content="See your calendar alongside daylight, twilight, and night on one 24-hour clock. One-time purchase, no subscription, works offline."
   />
 
   <link
@@ -33,7 +33,7 @@
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2308111E'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%231D2D49' stroke-width='5'/%3E%3Cpath d='M 11 32 A 21 21 0 0 1 53 32' fill='none' stroke='%23FFE799' stroke-width='5.5' stroke-linecap='round'/%3E%3Cpath d='M 11 32 A 21 21 0 0 0 18 47' fill='none' stroke='%23F59E42' stroke-width='4.5' stroke-linecap='round'/%3E%3Cline x1='32' y1='20' x2='32' y2='9' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='11' r='3.5' fill='%23FFFFFF' stroke='%2308111E' stroke-width='1.5'/%3E%3C/svg%3E"
   />
 
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 
   <script type="application/ld+json">
     {
@@ -42,7 +42,7 @@
       "name": "Solrim",
       "operatingSystem": "iOS",
       "applicationCategory": "ProductivityApplication",
-      "description": "A 24-hour daylight calendar for iPhone that pairs your Apple Calendar with local sunrise, sunset, and moon phases. Works offline with no account needed and no data collected.",
+      "description": "A 24-hour daylight calendar for iPhone that pairs your Apple Calendar with local sunrise, sunset, moon phases, and six widgets. Works offline with no account needed and no data collected.",
       "url": "https://solrim.app/"
     }
   </script>
@@ -214,11 +214,43 @@
 
     <header class="site-header">
       <a class="wordmark" href="#top" aria-label="Solrim home">SOLRIM</a>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#features">Overview</a>
-        <a href="#privacy">Privacy</a>
-        <a href="#support">Support</a>
-      </nav>
+      <div class="header-right">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#features">Features</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#support">Support</a>
+        </nav>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <div class="theme-swatches" role="radiogroup" aria-label="Page theme">
+          <button
+            type="button"
+            class="theme-swatch swatch-alpine is-active"
+            role="radio"
+            aria-checked="true"
+            aria-label="Alpine theme"
+            title="Alpine"
+            data-theme-choice="alpine"
+          ></button>
+          <button
+            type="button"
+            class="theme-swatch swatch-dark"
+            role="radio"
+            aria-checked="false"
+            aria-label="Dark theme"
+            title="Dark"
+            data-theme-choice="dark"
+          ></button>
+          <button
+            type="button"
+            class="theme-swatch swatch-light"
+            role="radio"
+            aria-checked="false"
+            aria-label="Light theme"
+            title="Light"
+            data-theme-choice="light"
+          ></button>
+        </div>
+      </div>
     </header>
 
     <section class="hero-content" aria-label="Solrim preview">
@@ -226,13 +258,13 @@
         <p class="eyebrow">SOLRIM FOR IPHONE</p>
         <h1>Your day, framed by natural light.</h1>
         <p class="hero-lead">
-          See your calendar alongside daylight, twilight, and night—all on one 24-hour clock.
+          A 24-hour calendar for iPhone that brings your schedule, daylight, and moon phases into one calm view.
         </p>
 
         <div class="cta-row">
           <a
-            id="primary-cta"
             class="cta-button"
+            data-store-cta
             href="#app-store"
             aria-label="Solrim on the App Store"
           >
@@ -242,11 +274,11 @@
                 d="M13.14 10.03c-.02-2.06 1.68-3.05 1.76-3.1-.96-1.4-2.45-1.59-2.98-1.61-1.26-.13-2.48.75-3.12.75-.65 0-1.64-.73-2.7-.71-1.38.02-2.66.81-3.37 2.05-1.45 2.51-.37 6.23 1.03 8.27.69 1 1.51 2.12 2.59 2.08 1.04-.04 1.44-.67 2.7-.67 1.25 0 1.61.67 2.71.65 1.12-.02 1.83-1.01 2.51-2.01.79-1.15 1.12-2.27 1.14-2.33-.03-.01-2.24-.86-2.27-3.37ZM11.07 3.92c.57-.7.96-1.66.85-2.63-.82.03-1.83.55-2.42 1.24-.52.61-.99 1.6-.86 2.54.92.07 1.86-.46 2.43-1.15Z"
               />
             </svg>
-            <span id="primary-cta-label">Coming Soon on the App Store</span>
+            <span data-store-cta-label>Coming Soon on the App Store</span>
           </a>
         </div>
 
-        <p class="hero-trust">Works offline &middot; No account needed &middot; No data collected</p>
+        <p class="hero-trust">One-time purchase &middot; No subscription &middot; Works offline &middot; No data collected</p>
       </div>
 
       <div class="dial-stage">
@@ -279,13 +311,13 @@
               </radialGradient>
             </defs>
 
-            <circle id="dialBacking" cx="170" cy="170" r="139.7" fill="rgba(6, 11, 22, 0.42)" stroke="rgba(255, 255, 255, 0.14)" stroke-width="1" />
+            <circle id="dialBacking" cx="170" cy="170" r="131.3" fill="rgba(6, 11, 22, 0.42)" stroke="rgba(255, 255, 255, 0.14)" stroke-width="1" />
             <g id="dialStaticLayer"></g>
             <g id="dialScheduleLayer"></g>
 
             <g id="dialHubGlowGroup" opacity="0">
-              <circle cx="170" cy="170" r="78" fill="url(#dialHubFocusGlow)" />
-              <circle id="hubGlowRing" cx="170" cy="170" r="76.4" fill="none" stroke="#60A5FA" stroke-width="0.95" opacity="0.34" />
+              <circle cx="170" cy="170" r="73" fill="url(#dialHubFocusGlow)" />
+              <circle id="hubGlowRing" cx="170" cy="170" r="71.6" fill="none" stroke="#60A5FA" stroke-width="0.95" opacity="0.34" />
             </g>
 
             <g id="dialWakeLayer"></g>
@@ -299,14 +331,17 @@
                 <span id="hub-live-dot" class="hub-live-dot"></span>
                 <span id="hub-eyebrow" class="hub-eyebrow">NOW</span>
               </div>
-              <div id="hub-clock" class="hub-clock">12:00</div>
+              <div class="hub-clock-row">
+                <span id="hub-clock" class="hub-clock">12:00</span>
+                <span id="hub-clock-period" class="hub-clock-period">PM</span>
+              </div>
               <div id="hub-sub" class="hub-sub"></div>
             </div>
 
             <div id="hub-solar-view" class="hub-view is-hidden">
               <div id="solar-countdown-eyebrow" class="hub-eyebrow hub-eyebrow-gold">SUNSET IN</div>
               <div id="solar-countdown-primary" class="hub-solar-primary">3h 20m</div>
-              <div id="solar-countdown-secondary" class="hub-solar-secondary">at 16:30</div>
+              <div id="solar-countdown-secondary" class="hub-solar-secondary">at 4:30 PM</div>
               <div id="solar-angle-readout" class="hub-solar-angle">Sun +18.2&deg;</div>
             </div>
 
@@ -326,9 +361,9 @@
 
           <div class="dial-footer-slot">
             <div id="solar-times-row" class="solar-times-row">
-              <span id="sunrise-readout">&uarr; 07:30</span>
+              <span id="sunrise-readout">&uarr; 7:30 AM</span>
               <span class="dot-sep">&middot;</span>
-              <span id="sunset-readout">&darr; 16:20</span>
+              <span id="sunset-readout">&darr; 4:20 PM</span>
             </div>
 
             <button id="return-now-btn" type="button" class="return-now-btn is-hidden">
@@ -353,76 +388,111 @@
             </button>
           </div>
 
-          <p class="dial-hint">Drag the ring to look ahead &middot; Tap center for sun &amp; moon</p>
-
-          <div class="theme-switcher" role="radiogroup" aria-label="Preview theme">
-            <button type="button" class="theme-option is-active" role="radio" aria-checked="true" data-theme-choice="alpine">
-              Alpine
-            </button>
-            <button type="button" class="theme-option" role="radio" aria-checked="false" data-theme-choice="dark">
-              Dark
-            </button>
-            <button type="button" class="theme-option" role="radio" aria-checked="false" data-theme-choice="light">
-              Light
-            </button>
-          </div>
+          <p class="dial-hint">Drag the ring to look ahead &middot; Tap center for sun &amp; moon &middot; 12h &amp; 24h</p>
         </div>
       </div>
     </section>
   </div>
 
   <main class="page-main">
-    <section id="features" class="spec-section" aria-labelledby="features-heading">
+    <section class="philosophy-section" aria-labelledby="philosophy-heading">
+      <p class="eyebrow">WHY SOLRIM</p>
+      <h2 id="philosophy-heading">A calendar built to feel like daylight, not a spreadsheet.</h2>
+      <p class="philosophy-lead">
+        Most calendars split your day into an endless vertical grid and lock simple tools behind monthly subscriptions. Solrim shows your whole day in one natural loop—how much light is left, when you are free, and what comes next—using the calendars already on your iPhone.
+      </p>
+    </section>
+
+    <section id="features" class="features-section" aria-labelledby="features-heading">
       <div class="section-header">
-        <p class="eyebrow">OVERVIEW</p>
-        <h2 id="features-heading">Everything in one 24-hour frame.</h2>
+        <p class="eyebrow">INSIDE THE APP</p>
+        <h2 id="features-heading">Everything you need to run your day.</h2>
       </div>
 
-      <ol class="spec-list">
-        <li class="spec-item">
-          <span class="spec-num" aria-hidden="true">01</span>
-          <div class="spec-body">
-            <h3>Your whole day in one ring</h3>
+      <ol class="feature-list">
+        <li class="feature-item">
+          <span class="feature-num" aria-hidden="true">01</span>
+          <div class="feature-body">
+            <h3>24-Hour Clock &amp; Half-Clock</h3>
             <p>
-              See daylight, sunset, sleep hours, and your schedule at a glance. Drag the ring
-              to scrub through the day, or swipe up for a closer 5-minute view.
+              See daylight, twilight, sleep hours, and your events on one dial. Drag the ring to look ahead, tap the center for sunrise, sunset, and moon phase, or swipe up into the zoomed Half-Clock for 5-minute precision that glides smoothly past midnight.
             </p>
           </div>
         </li>
 
-        <li class="spec-item">
-          <span class="spec-num" aria-hidden="true">02</span>
-          <div class="spec-body">
-            <h3>Three calm themes</h3>
+        <li class="feature-item">
+          <span class="feature-num" aria-hidden="true">02</span>
+          <div class="feature-body">
+            <h3>Agenda &amp; Open Time</h3>
             <p>
-              Watch the <strong>Alpine</strong> sky shift naturally from dawn to night, or switch
-              anytime to clean <strong>Dark</strong> or <strong>Light</strong>.
+              Switch to a focused timeline with a 24-hour daylight ribbon pinned at the top. Solrim highlights what is happening now, surfaces open blocks you can tap directly to book, and lets you shift Wake or Sleep for a single day without changing your usual routine.
             </p>
           </div>
         </li>
 
-        <li class="spec-item">
-          <span class="spec-num" aria-hidden="true">03</span>
-          <div class="spec-body">
-            <h3>Works with Apple Calendar</h3>
+        <li class="feature-item">
+          <span class="feature-num" aria-hidden="true">03</span>
+          <div class="feature-body">
+            <h3>Quick Capture</h3>
             <p>
-              Connects directly to the calendars already on your iPhone—including iCloud, Google,
-              and Outlook—with your reminders in the same view.
+              Tap <strong>+</strong> from any tab to pick a date, set a time or switch to a reminder, and name it in three fast steps. On the clock, press and hold any hour on the ring to start scheduling right at that time.
             </p>
           </div>
         </li>
 
-        <li class="spec-item">
-          <span class="spec-num" aria-hidden="true">04</span>
-          <div class="spec-body">
-            <h3>Home &amp; Lock Screen widgets</h3>
+        <li class="feature-item">
+          <span class="feature-num" aria-hidden="true">04</span>
+          <div class="feature-body">
+            <h3>Calendar &amp; Instant Search</h3>
             <p>
-              Six live widgets keep your schedule, sunrise and sunset times, upcoming hours,
-              and tonight&rsquo;s moon phase one glance away.
+              Scroll continuously across months with seasonal daylight shifts, solstices, and moon phases built into the grid. Instant search dims the noise to highlight matching days, and tapping any date lets you jump straight to Clock, Agenda, or New.
+            </p>
+          </div>
+        </li>
+
+        <li class="feature-item">
+          <span class="feature-num" aria-hidden="true">05</span>
+          <div class="feature-body">
+            <h3>Six Home &amp; Lock Screen Widgets</h3>
+            <p>
+              Add <strong>Horizon Agenda</strong>, <strong>Horizon Lens</strong>, <strong>24-Hour Solar Dial</strong>, <strong>Solar Horizon</strong>, and <strong>Lunar Phase</strong> to your Home Screen, plus <strong>Lock Screen Light</strong> above and below your Lock Screen clock.
+            </p>
+          </div>
+        </li>
+
+        <li class="feature-item">
+          <span class="feature-num" aria-hidden="true">06</span>
+          <div class="feature-body">
+            <h3>Your Calendars, Your Routine</h3>
+            <p>
+              Connects two-way with Apple Calendar—including iCloud, Google, and Outlook—so there is nothing to migrate. Switch anytime between <strong>Alpine</strong>, <strong>Dark</strong>, and <strong>Light</strong>, choose <strong>12-hour or 24-hour</strong> time, and turn on optional sunrise, sunset, or reminder alerts.
             </p>
           </div>
         </li>
       </ol>
+    </section>
+
+    <section class="closing-cta" aria-labelledby="closing-cta-heading">
+      <h2 id="closing-cta-heading">Pay once. Keep your day yours.</h2>
+      <p>
+        No subscriptions, no accounts, and no tracking. Works completely offline on iPhone.
+      </p>
+      <div class="cta-row cta-row-center">
+        <a
+          class="cta-button"
+          data-store-cta
+          href="#app-store"
+          aria-label="Solrim on the App Store"
+        >
+          <svg class="apple-mark" width="16" height="19" viewBox="0 0 16 19" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M13.14 10.03c-.02-2.06 1.68-3.05 1.76-3.1-.96-1.4-2.45-1.59-2.98-1.61-1.26-.13-2.48.75-3.12.75-.65 0-1.64-.73-2.7-.71-1.38.02-2.66.81-3.37 2.05-1.45 2.51-.37 6.23 1.03 8.27.69 1 1.51 2.12 2.59 2.08 1.04-.04 1.44-.67 2.7-.67 1.25 0 1.61.67 2.71.65 1.12-.02 1.83-1.01 2.51-2.01.79-1.15 1.12-2.27 1.14-2.33-.03-.01-2.24-.86-2.27-3.37ZM11.07 3.92c.57-.7.96-1.66.85-2.63-.82.03-1.83.55-2.42 1.24-.52.61-.99 1.6-.86 2.54.92.07 1.86-.46 2.43-1.15Z"
+            />
+          </svg>
+          <span data-store-cta-label>Coming Soon on the App Store</span>
+        </a>
+      </div>
     </section>
 
     <section id="privacy" class="glass-panel" aria-labelledby="privacy-heading">
@@ -492,11 +562,12 @@
     <span>&copy; 2026 Solrim</span>
     <div class="footer-links">
       <a href="#top">Top</a>
+      <a href="#features">Features</a>
       <a href="#privacy">Privacy</a>
       <a href="#support">Support</a>
     </div>
   </footer>
 
-  <script src="app.js?v=2" defer></script>
+  <script src="app.js?v=3" defer></script>
 </body>
 </html>
