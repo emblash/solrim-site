@@ -172,11 +172,9 @@ html[data-theme="light"] .sky-backdrop {
   width: 100%;
   max-width: 1040px;
   margin: 0 auto;
-  padding: max(18px, env(safe-area-inset-top)) 22px 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
 }
 
 .wordmark {
@@ -191,13 +189,11 @@ html[data-theme="light"] .sky-backdrop {
 .header-right {
   display: flex;
   align-items: center;
-  gap: 14px;
 }
 
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 16px;
 }
 
 .site-nav a {
@@ -223,16 +219,15 @@ html[data-theme="light"] .sky-backdrop {
 .theme-swatches {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
   flex-shrink: 0;
 }
 
 .theme-swatch {
   appearance: none;
   -webkit-appearance: none;
-  width: 18px;
-  height: 18px;
-  border-radius: 5px;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
   border: 1px solid rgba(255, 255, 255, 0.34);
   cursor: pointer;
   opacity: 0.44;
@@ -281,17 +276,8 @@ html[data-theme="light"] .swatch-dark {
   width: 100%;
   max-width: 1040px;
   margin: auto;
-  padding: 12px 22px 56px;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 28px;
   align-items: center;
-}
-
-.hero-copy {
-  text-align: center;
-  max-width: 480px;
-  margin: 0 auto;
 }
 
 .eyebrow {
@@ -304,25 +290,17 @@ html[data-theme="light"] .swatch-dark {
 }
 
 .hero-copy h1 {
-  font-size: clamp(30px, 7.6vw, 46px);
   font-weight: 300;
   letter-spacing: -0.025em;
-  line-height: 1.12;
   color: var(--text-primary);
-  margin-bottom: 14px;
 }
 
 .hero-lead {
-  font-size: 15.5px;
-  line-height: 1.58;
   color: var(--text-secondary);
-  margin-bottom: 24px;
 }
 
 .cta-row {
   display: flex;
-  justify-content: center;
-  margin-bottom: 14px;
 }
 
 .cta-row-center {
@@ -381,18 +359,20 @@ html[data-theme="light"] .swatch-dark {
   color: var(--text-muted);
 }
 
+.trust-group {
+  white-space: nowrap;
+}
+
 .dial-stage {
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 100%;
-  max-width: 368px;
   margin: 0 auto;
 }
 
 .dial-top-readout {
   text-align: center;
-  margin-bottom: 6px;
   min-height: 38px;
 }
 
@@ -414,7 +394,6 @@ html[data-theme="light"] .swatch-dark {
 
 .dial-shell {
   position: relative;
-  width: min(86vw, 336px);
   aspect-ratio: 1 / 1;
   display: flex;
   align-items: center;
@@ -506,7 +485,6 @@ html[data-theme="light"] .swatch-dark {
 }
 
 .hub-clock {
-  font-size: 28px;
   font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.025em;
@@ -515,14 +493,13 @@ html[data-theme="light"] .swatch-dark {
 }
 
 .hub-clock-period {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--text-secondary);
 }
 
 .hub-solar-primary {
-  font-size: 22px;
   font-weight: 600;
   line-height: 1.16;
   letter-spacing: -0.02em;
@@ -593,12 +570,10 @@ html[data-theme="light"] .swatch-dark {
 }
 
 .dial-footer {
-  margin-top: 8px;
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
 }
 
 .schedule-glance {
@@ -750,11 +725,9 @@ html[data-theme="light"] .swatch-dark {
   width: 100%;
   max-width: 740px;
   margin: 0 auto;
-  padding: 36px 22px 64px;
 }
 
 .philosophy-section {
-  padding: 12px 0 52px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -775,7 +748,6 @@ html[data-theme="light"] .swatch-dark {
 }
 
 .features-section {
-  padding: 52px 0 44px;
   scroll-margin-top: 24px;
 }
 
@@ -798,9 +770,6 @@ html[data-theme="light"] .swatch-dark {
 
 .feature-item {
   display: grid;
-  grid-template-columns: 36px 1fr;
-  gap: 14px;
-  padding: 24px 0;
   border-bottom: 1px solid var(--border);
 }
 
@@ -834,8 +803,6 @@ html[data-theme="light"] .swatch-dark {
 
 .closing-cta {
   text-align: center;
-  padding: 44px 20px 56px;
-  margin-bottom: 16px;
 }
 
 .closing-cta h2 {
@@ -857,7 +824,6 @@ html[data-theme="light"] .swatch-dark {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 18px;
-  padding: 28px 24px;
   margin-bottom: 22px;
   scroll-margin-top: 24px;
   transition: background-color 0.25s ease, border-color 0.25s ease;
@@ -938,7 +904,6 @@ html[data-theme="light"] .swatch-dark {
   width: 100%;
   max-width: 740px;
   margin: 0 auto;
-  padding: 18px 22px max(36px, env(safe-area-inset-bottom));
   border-top: 1px solid var(--border);
   display: flex;
   align-items: center;
@@ -962,48 +927,167 @@ html[data-theme="light"] .swatch-dark {
   color: var(--text-primary);
 }
 
-@media (max-width: 480px) {
+@media (max-width: 859px) {
   .site-header {
-    padding-left: 16px;
-    padding-right: 16px;
+    padding: max(20px, env(safe-area-inset-top)) 22px 14px;
+    gap: 12px;
   }
 
   .header-right {
-    gap: 10px;
+    gap: 14px;
   }
 
   .site-nav {
-    gap: 11px;
-  }
-
-  .site-nav a {
-    font-size: 12px;
+    gap: 16px;
   }
 
   .theme-swatches {
-    gap: 6px;
+    gap: 9px;
   }
 
-  .theme-swatch {
-    width: 16px;
-    height: 16px;
-    border-radius: 4px;
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 44px;
+    padding: 32px 24px 72px;
+  }
+
+  .hero-copy {
+    text-align: center;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  .hero-copy .eyebrow {
+    font-size: 10.5px;
+    margin-bottom: 12px;
+  }
+
+  .hero-copy h1 {
+    font-size: 34px;
+    line-height: 1.1;
+    margin-bottom: 14px;
+  }
+
+  .hero-lead {
+    font-size: 15px;
+    line-height: 1.56;
+    margin-bottom: 26px;
+  }
+
+  .cta-row {
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .cta-button {
+    min-height: 48px;
+    padding: 0 24px;
+  }
+
+  .hero-trust {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-size: 11.5px;
+    line-height: 1.45;
+  }
+
+  .trust-mid-sep {
+    display: none;
+  }
+
+  .dial-stage {
+    max-width: 320px;
+  }
+
+  .dial-top-readout {
+    margin-bottom: 10px;
+  }
+
+  .dial-shell {
+    width: min(76vw, 296px);
+  }
+
+  .hub-clock {
+    font-size: 25px;
+  }
+
+  .hub-clock-period {
+    font-size: 10.5px;
+  }
+
+  .hub-solar-primary {
+    font-size: 20px;
+  }
+
+  .dial-footer {
+    margin-top: 12px;
+    gap: 10px;
+  }
+
+  .dial-hint {
+    max-width: 28ch;
+    line-height: 1.45;
+  }
+
+  .page-main {
+    padding: 28px 20px 56px;
+  }
+
+  .philosophy-section {
+    padding: 8px 0 40px;
+  }
+
+  .features-section {
+    padding: 40px 0 36px;
+  }
+
+  .feature-item {
+    grid-template-columns: 28px 1fr;
+    gap: 12px;
+    padding: 20px 0;
+  }
+
+  .closing-cta {
+    padding: 36px 8px 44px;
+    margin-bottom: 12px;
+  }
+
+  .glass-panel {
+    padding: 24px 20px;
+  }
+
+  .site-footer {
+    padding: 20px 20px max(34px, env(safe-area-inset-bottom));
+    flex-wrap: wrap;
+    gap: 12px 20px;
+  }
+}
+
+@media (max-width: 639px) {
+  .site-nav,
+  .nav-divider {
+    display: none;
   }
 }
 
 @media (min-width: 860px) {
-  .site-nav {
-    gap: 20px;
+  .site-header {
+    padding: max(18px, env(safe-area-inset-top)) 32px 12px;
+    gap: 12px;
   }
 
   .header-right {
     gap: 18px;
   }
 
-  .theme-swatch {
-    width: 20px;
-    height: 20px;
-    border-radius: 6px;
+  .site-nav {
+    gap: 20px;
+  }
+
+  .theme-swatches {
+    gap: 7px;
   }
 
   .hero-content {
@@ -1014,23 +1098,97 @@ html[data-theme="light"] .swatch-dark {
 
   .hero-copy {
     text-align: left;
+    max-width: 480px;
     margin: 0;
+  }
+
+  .hero-copy h1 {
+    font-size: 46px;
+    line-height: 1.12;
+    margin-bottom: 14px;
+  }
+
+  .hero-lead {
+    font-size: 15.5px;
+    line-height: 1.58;
+    margin-bottom: 24px;
   }
 
   .cta-row {
     justify-content: flex-start;
+    margin-bottom: 14px;
   }
 
   .cta-row-center {
     justify-content: center;
+    margin-bottom: 0;
+  }
+
+  .hero-trust {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dial-stage {
+    max-width: 368px;
+  }
+
+  .dial-top-readout {
+    margin-bottom: 6px;
   }
 
   .dial-shell {
     width: 344px;
   }
 
+  .hub-clock {
+    font-size: 28px;
+  }
+
+  .hub-clock-period {
+    font-size: 11.5px;
+  }
+
+  .hub-solar-primary {
+    font-size: 22px;
+  }
+
+  .dial-footer {
+    margin-top: 8px;
+    gap: 8px;
+  }
+
+  .page-main {
+    padding: 36px 22px 64px;
+  }
+
+  .philosophy-section {
+    padding: 12px 0 52px;
+  }
+
+  .features-section {
+    padding: 52px 0 44px;
+  }
+
+  .feature-item {
+    grid-template-columns: 36px 1fr;
+    gap: 14px;
+    padding: 24px 0;
+  }
+
+  .closing-cta {
+    padding: 44px 20px 56px;
+    margin-bottom: 16px;
+  }
+
   .glass-panel {
     padding: 32px 30px;
+  }
+
+  .site-footer {
+    padding: 18px 22px max(36px, env(safe-area-inset-bottom));
   }
 }
 
