@@ -1,25 +1,16 @@
-/* ==========================================================================
-   Solrim Web — Interactive 24-Hour Daylight Clock & Theme Preview
-   Runs completely locally in the browser with zero external dependencies.
-   ========================================================================== */
-
 (() => {
   'use strict';
 
-  // Paste your live App Store URL once approved. Leaving this empty displays
-  // "Coming Soon on the App Store".
   const APP_STORE_URL = '';
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const HUB_AUTO_RESET_MS = 3000;
 
-  // Mid-latitude reference for instant, permission-free web preview
   const DEMO_LAT = 48.0;
   const DEMO_WAKE_MIN = 7 * 60;
   const DEMO_SLEEP_MIN = 23 * 60;
 
-  // Read-only sample schedule demonstrating overlapping lanes and a reminder
   const DEMO_EVENTS = [
     { id: 'ev1', title: 'Morning Run', startMinute: 450, endMinute: 510, color: '#60A5FA' },
     { id: 'ev2', title: 'Studio Review', startMinute: 600, endMinute: 690, color: '#818CF8' },
@@ -136,7 +127,6 @@
     },
   };
 
-  // Lowered horizon framing so the dial rests cleanly above the Alpine skyline
   const SCENE = {
     viewBoxWidth: 393,
     viewBoxHeight: 852,
@@ -170,15 +160,12 @@
     ],
 
     stars: [
-      // Cassiopeia
       { x: 20, y: 68, r: 1.05, opacity: 0.78 },
       { x: 44, y: 98, r: 1.35, opacity: 0.94, tint: '#FFF2DC', bright: true },
       { x: 68, y: 76, r: 1.3, opacity: 0.92, tint: '#E2F0FF', bright: true },
       { x: 90, y: 102, r: 1.05, opacity: 0.8 },
       { x: 110, y: 80, r: 0.95, opacity: 0.72 },
-      // Polaris
       { x: 188, y: 46, r: 1.45, opacity: 0.96, tint: '#FFF8E8', bright: true },
-      // Ursa Major
       { x: 260, y: 88, r: 1.4, opacity: 0.95, tint: '#FFF0D6', bright: true },
       { x: 256, y: 120, r: 1.15, opacity: 0.84 },
       { x: 294, y: 126, r: 1.1, opacity: 0.82 },
@@ -186,19 +173,16 @@
       { x: 324, y: 84, r: 1.3, opacity: 0.92, bright: true },
       { x: 348, y: 70, r: 1.25, opacity: 0.9, tint: '#E6F2FF', bright: true },
       { x: 372, y: 62, r: 1.15, opacity: 0.86 },
-      // Lyra / Vega
       { x: 26, y: 184, r: 1.4, opacity: 0.94, tint: '#DCEEFF', bright: true },
       { x: 42, y: 198, r: 0.8, opacity: 0.56 },
       { x: 32, y: 212, r: 0.75, opacity: 0.52 },
       { x: 46, y: 216, r: 0.8, opacity: 0.54 },
-      // Pleiades
       { x: 346, y: 190, r: 0.85, opacity: 0.72, tint: '#D9EEFF' },
       { x: 354, y: 186, r: 1.05, opacity: 0.86, tint: '#E3F2FF', bright: true },
       { x: 360, y: 194, r: 0.8, opacity: 0.68, tint: '#D9EEFF' },
       { x: 351, y: 198, r: 0.75, opacity: 0.62, tint: '#D9EEFF' },
       { x: 365, y: 200, r: 0.7, opacity: 0.54, tint: '#D9EEFF' },
       { x: 344, y: 202, r: 0.65, opacity: 0.48, tint: '#D9EEFF' },
-      // Orion
       { x: 24, y: 468, r: 1.4, opacity: 0.92, tint: '#FFD8B0', bright: true },
       { x: 68, y: 476, r: 1.15, opacity: 0.82, tint: '#E2F0FF' },
       { x: 38, y: 506, r: 1.1, opacity: 0.84, tint: '#E8F3FF' },
@@ -206,7 +190,6 @@
       { x: 58, y: 498, r: 1.05, opacity: 0.82, tint: '#E8F3FF' },
       { x: 32, y: 540, r: 0.95, opacity: 0.7 },
       { x: 74, y: 534, r: 1.45, opacity: 0.94, tint: '#D4EAFF', bright: true },
-      // Field stars
       { x: 146, y: 34, r: 0.7, opacity: 0.4 },
       { x: 226, y: 54, r: 0.75, opacity: 0.44 },
       { x: 136, y: 130, r: 0.75, opacity: 0.4 },
@@ -220,7 +203,6 @@
       { x: 298, y: 514, r: 0.8, opacity: 0.46 },
       { x: 236, y: 540, r: 0.75, opacity: 0.42 },
       { x: 152, y: 536, r: 0.75, opacity: 0.4 },
-      // Wide viewport stars
       { x: -72, y: 74, r: 1.1, opacity: 0.76, tint: '#E6F2FF' },
       { x: -135, y: 148, r: 0.9, opacity: 0.62 },
       { x: -210, y: 92, r: 1.3, opacity: 0.88, tint: '#FFF2DC', bright: true },
@@ -320,10 +302,6 @@
     ['#38BDF8', '#2DD4BF', '#115E59', '#60A5FA', '#4F46E5', '#1E1B4B'],
   ];
 
-  // --------------------------------------------------------------------------
-  // Helpers
-  // --------------------------------------------------------------------------
-
   function svgEl(tag, attrs = {}) {
     const node = document.createElementNS(SVG_NS, tag);
     for (const [k, v] of Object.entries(attrs)) {
@@ -410,10 +388,6 @@
     if (elev >= -18) return 'Astronomical twilight';
     return 'Deep night';
   }
-
-  // --------------------------------------------------------------------------
-  // Solar & Lunar Preview Model
-  // --------------------------------------------------------------------------
 
   function getDayOfYear(date) {
     const start = new Date(date.getFullYear(), 0, 0);
@@ -513,10 +487,6 @@
     );
   }
 
-  // --------------------------------------------------------------------------
-  // Polar Geometry Helpers
-  // --------------------------------------------------------------------------
-
   const DIAL_SIZE = 340;
   const CX = DIAL_SIZE / 2;
   const CY = DIAL_SIZE / 2;
@@ -565,10 +535,6 @@
   }
 
   const LANED_EVENTS = layoutEventLanes(DEMO_EVENTS);
-
-  // --------------------------------------------------------------------------
-  // DOM References
-  // --------------------------------------------------------------------------
 
   const el = {
     heroStage: document.querySelector('.hero-stage'),
@@ -672,10 +638,6 @@
     themeColorMeta: document.querySelector('meta[name="theme-color"]'),
   };
 
-  // --------------------------------------------------------------------------
-  // App Store CTA
-  // --------------------------------------------------------------------------
-
   function initCTA() {
     if (APP_STORE_URL && APP_STORE_URL.trim().length > 0) {
       el.ctaBtn.href = APP_STORE_URL.trim();
@@ -690,10 +652,6 @@
       el.ctaLabel.textContent = 'Coming Soon on the App Store';
     }
   }
-
-  // --------------------------------------------------------------------------
-  // Static Alpine Geometry
-  // --------------------------------------------------------------------------
 
   const pineNodes = [];
   const facetNodes = [];
@@ -795,17 +753,13 @@
     );
   }
 
-  // --------------------------------------------------------------------------
-  // State
-  // --------------------------------------------------------------------------
-
   const nowDate = new Date();
   const solarDay = buildSolarDay(nowDate);
   let activeTheme = 'alpine';
   let currentMinute = nowDate.getHours() * 60 + nowDate.getMinutes();
   let activeMinute = currentMinute;
   let isManual = false;
-  let hubMode = 'clock'; // 'clock' | 'solar' | 'lunar'
+  let hubMode = 'clock';
   let hubResetTimer = null;
   let lastElevation = 0;
   let lastStarOpacity = 0;
@@ -821,10 +775,6 @@
     const month = date.toLocaleDateString('en-US', { month: 'short' }).toUpperCase();
     return `TODAY  \u00B7  ${weekday} ${date.getDate()} ${month}`;
   }
-
-  // --------------------------------------------------------------------------
-  // Theme Switching
-  // --------------------------------------------------------------------------
 
   function setTheme(nextTheme) {
     if (!THEMES[nextTheme] || nextTheme === activeTheme) return;
@@ -855,10 +805,6 @@
       });
     });
   }
-
-  // --------------------------------------------------------------------------
-  // Static Dial Layers
-  // --------------------------------------------------------------------------
 
   function renderDialStaticLayer() {
     const pal = getPalette();
@@ -963,7 +909,6 @@
       }
     });
 
-    // Wake / sleep ring
     el.dialWakeLayer.innerHTML = '';
     const wakeR = OUTER_R * DIAL_TOKENS.wakeRingRadius;
     const wakeStart = minuteToAngleDeg(DEMO_WAKE_MIN);
@@ -990,10 +935,6 @@
       stroke: pal.wakeArc, 'stroke-width': 1.6, opacity: 0.95,
     }));
   }
-
-  // --------------------------------------------------------------------------
-  // Dynamic Atmosphere & Dial Frame
-  // --------------------------------------------------------------------------
 
   function updateAtmosphere(minute) {
     const elev = computeSolarElevation(minute, DEMO_LAT, solarDay.doy);
@@ -1156,6 +1097,7 @@
   }
 
   function renderScheduleGlance(minute, activeEvents, activeReminder, pal) {
+    if (!el.scheduleGlance) return;
     el.scheduleGlance.innerHTML = '';
 
     const jumpTo = (targetMinute) => {
@@ -1271,7 +1213,6 @@
       setHubMode('clock');
     }
 
-    // Schedule arcs & reminder dots
     el.dialScheduleLayer.innerHTML = '';
     LANED_EVENTS.forEach((ev) => {
       const r = OUTER_R * (DIAL_TOKENS.eventRingRadius - ev.lane * 0.046);
@@ -1310,7 +1251,6 @@
       }));
     });
 
-    // Subtle color-matched hub glow when focused on an event or reminder
     const focusColor =
       hubMode === 'clock'
         ? primaryEvent
@@ -1333,7 +1273,6 @@
       el.dialHubGlowGroup.setAttribute('opacity', '0');
     }
 
-    // Current-time marker while manually scrubbing
     const solarR = OUTER_R * DIAL_TOKENS.solarRingRadius;
     el.dialRealNowGroup.innerHTML = '';
     if (isManual) {
@@ -1353,7 +1292,6 @@
       el.dialRealNowGroup.setAttribute('opacity', '0');
     }
 
-    // Active needle or inspection loupe
     el.dialNeedleGroup.innerHTML = '';
     const needleDeg = minuteToAngleDeg(minute);
     const nIn = polarToCartesian(CX, CY, OUTER_R * DIAL_TOKENS.needleInnerRatio, needleDeg);
@@ -1395,7 +1333,6 @@
       }));
     }
 
-    // Center Hub: Clock View
     const delta = Math.round(minute - currentMinute);
     const isLive = !isManual;
     el.hubLiveDot.classList.toggle('is-hidden', !isLive);
@@ -1430,7 +1367,6 @@
       el.hubSub.append(t, w);
     }
 
-    // Center Hub: Solar View
     const sr = solarDay.sunriseMinute;
     const ss = solarDay.sunsetMinute;
     if (sr !== null && minute < sr) {
@@ -1450,7 +1386,6 @@
     const sunSign = elev >= 0 ? '+' : '\u2212';
     el.solarAngleReadout.textContent = `Sun ${sunSign}${Math.abs(elev).toFixed(1)}\u00B0`;
 
-    // Center Hub: Lunar View
     el.hubMoonBacking.setAttribute('fill', pal.moonBackingFill);
     el.hubMoonBacking.setAttribute('stroke', pal.moonBackingStroke);
     el.hubMoonLit.setAttribute('fill', pal.isLight ? '#1E293B' : '#F4F8FF');
@@ -1458,7 +1393,6 @@
     el.hubLunarPhase.textContent = moon.phaseName;
     el.hubLunarMeta.textContent = `${Math.round(moon.illumination * 100)}% lit`;
 
-    // Top daylight status
     if (sr !== null && ss !== null) {
       if (minute < sr) {
         el.daylightStatus.textContent = `Sunrise in ${formatDuration(sr - minute)}`;
@@ -1469,7 +1403,6 @@
       }
     }
 
-    // Schedule glance row & footer sunrise/sunset vs Return to now
     renderScheduleGlance(minute, activeEvents, activeReminder, pal);
 
     el.solarTimesRow.classList.toggle('is-hidden', isManual);
@@ -1513,10 +1446,6 @@
     activeMinute = currentMinute;
     renderAll();
   }
-
-  // --------------------------------------------------------------------------
-  // Pointer & Keyboard Scrubbing
-  // --------------------------------------------------------------------------
 
   let dragZone = 'none';
   let activePointerId = null;
@@ -1620,10 +1549,6 @@
 
     el.returnNowBtn.addEventListener('click', returnToNow);
   }
-
-  // --------------------------------------------------------------------------
-  // Subtle Ambient Loops (Alpine theme only; paused off-screen & reduced motion)
-  // --------------------------------------------------------------------------
 
   function initAmbientEffects() {
     if (REDUCED_MOTION) return;
@@ -1818,10 +1743,6 @@
     scheduleMeteor();
     scheduleBirds();
   }
-
-  // --------------------------------------------------------------------------
-  // Bootstrap
-  // --------------------------------------------------------------------------
 
   initCTA();
   initAlpineScene();

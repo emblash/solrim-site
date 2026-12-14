@@ -1,13 +1,8 @@
-/* ==========================================================================
-   Solrim Web — Alpine, Dark & Light Design System
-   ========================================================================== */
-
 :root {
   --alpine-fg: #080f1b;
   --page-bg: var(--alpine-fg);
 
   --surface: rgba(10, 16, 28, 0.56);
-  --surface-hover: rgba(14, 24, 42, 0.72);
   --border: rgba(255, 255, 255, 0.14);
   --border-strong: rgba(255, 255, 255, 0.24);
 
@@ -26,6 +21,10 @@
   --cta-pending-ink: #ffffff;
   --return-bg: rgba(10, 22, 38, 0.72);
 
+  --switcher-bg: rgba(8, 15, 27, 0.54);
+  --switcher-active-bg: rgba(255, 255, 255, 0.15);
+  --switcher-active-ink: #ffffff;
+
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
     "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
@@ -33,18 +32,19 @@
 html[data-theme="dark"] {
   --page-bg: #000000;
   --surface: rgba(255, 255, 255, 0.04);
-  --surface-hover: rgba(255, 255, 255, 0.08);
   --border: rgba(255, 255, 255, 0.13);
   --border-strong: rgba(255, 255, 255, 0.24);
   --cta-pending-bg: rgba(255, 255, 255, 0.07);
   --return-bg: rgba(255, 255, 255, 0.08);
+  --switcher-bg: rgba(255, 255, 255, 0.06);
+  --switcher-active-bg: rgba(255, 255, 255, 0.16);
+  --switcher-active-ink: #ffffff;
   color-scheme: dark;
 }
 
 html[data-theme="light"] {
   --page-bg: #ffffff;
   --surface: #f8fafc;
-  --surface-hover: #f1f5f9;
   --border: rgba(9, 13, 22, 0.12);
   --border-strong: rgba(9, 13, 22, 0.22);
 
@@ -62,6 +62,10 @@ html[data-theme="light"] {
   --cta-pending-bg: #f1f5f9;
   --cta-pending-ink: #090d16;
   --return-bg: #f1f5f9;
+
+  --switcher-bg: rgba(9, 13, 22, 0.055);
+  --switcher-active-bg: #ffffff;
+  --switcher-active-ink: #090d16;
   color-scheme: light;
 }
 
@@ -93,10 +97,6 @@ body {
 a {
   color: inherit;
 }
-
-/* ==========================================================================
-   Hero Stage & Living Alpine Backdrop
-   ========================================================================== */
 
 .hero-stage {
   position: relative;
@@ -176,10 +176,6 @@ html[data-theme="light"] .sky-backdrop {
   88% { transform: rotate(-0.28deg); }
 }
 
-/* ==========================================================================
-   Header
-   ========================================================================== */
-
 .site-header {
   width: 100%;
   max-width: 1040px;
@@ -216,10 +212,6 @@ html[data-theme="light"] .sky-backdrop {
 .site-nav a:focus-visible {
   color: var(--text-primary);
 }
-
-/* ==========================================================================
-   Hero Layout
-   ========================================================================== */
 
 .hero-content {
   width: 100%;
@@ -319,10 +311,6 @@ html[data-theme="light"] .sky-backdrop {
   letter-spacing: 0.01em;
   color: var(--text-muted);
 }
-
-/* ==========================================================================
-   Interactive 24-Hour Dial
-   ========================================================================== */
 
 .dial-stage {
   display: flex;
@@ -521,7 +509,6 @@ html[data-theme="light"] .sky-backdrop {
   margin-top: 1px;
 }
 
-/* Dial Footer */
 .dial-footer {
   margin-top: 8px;
   width: 100%;
@@ -540,6 +527,8 @@ html[data-theme="light"] .sky-backdrop {
 }
 
 .glance-btn {
+  appearance: none;
+  -webkit-appearance: none;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -630,6 +619,8 @@ html[data-theme="light"] .sky-backdrop {
 }
 
 .return-now-btn {
+  appearance: none;
+  -webkit-appearance: none;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -668,58 +659,57 @@ html[data-theme="light"] .sky-backdrop {
   text-align: center;
 }
 
-/* Understated Theme Switcher */
 .theme-switcher {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 2px;
   margin-top: 4px;
-  padding-top: 8px;
-  border-top: 1px solid var(--border);
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--switcher-bg);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .theme-option {
+  appearance: none;
+  -webkit-appearance: none;
   background: transparent;
   border: 0;
-  padding: 3px 4px;
+  border-radius: 999px;
+  padding: 5px 14px;
   font-family: inherit;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.01em;
   color: var(--text-muted);
   cursor: pointer;
-  transition: color 0.16s ease;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .theme-option:hover {
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 
 .theme-option.is-active {
-  color: var(--accent);
+  background: var(--switcher-active-bg);
+  color: var(--switcher-active-ink);
   font-weight: 600;
+}
+
+html[data-theme="light"] .theme-option.is-active {
+  box-shadow: 0 1px 3px rgba(9, 13, 22, 0.12);
 }
 
 .theme-option:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-  border-radius: 4px;
-}
-
-.theme-sep {
-  font-size: 11px;
-  color: var(--text-muted);
-  opacity: 0.5;
-  user-select: none;
 }
 
 .is-hidden {
   display: none !important;
 }
-
-/* ==========================================================================
-   Main Editorial Column
-   ========================================================================== */
 
 .page-main {
   width: 100%;
@@ -784,10 +774,6 @@ html[data-theme="light"] .sky-backdrop {
   color: var(--text-primary);
   font-weight: 600;
 }
-
-/* ==========================================================================
-   Privacy & Support Panels
-   ========================================================================== */
 
 .glass-panel {
   background: var(--surface);
@@ -870,10 +856,6 @@ html[data-theme="light"] .sky-backdrop {
   margin-top: 16px;
 }
 
-/* ==========================================================================
-   Footer
-   ========================================================================== */
-
 .site-footer {
   width: 100%;
   max-width: 720px;
@@ -902,10 +884,6 @@ html[data-theme="light"] .sky-backdrop {
   color: var(--text-primary);
 }
 
-/* ==========================================================================
-   Desktop Adaptation
-   ========================================================================== */
-
 @media (min-width: 860px) {
   .hero-content {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
@@ -930,10 +908,6 @@ html[data-theme="light"] .sky-backdrop {
     padding: 32px 30px;
   }
 }
-
-/* ==========================================================================
-   Reduced Motion
-   ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
   html {

@@ -11,7 +11,6 @@
   <link rel="canonical" href="https://solrim.app/" />
   <meta name="theme-color" content="#050812" />
 
-  <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Solrim" />
   <meta property="og:title" content="Solrim — 24-Hour Daylight Calendar for iPhone" />
@@ -20,8 +19,6 @@
     content="Your day, framed by natural light. Works offline on iPhone with Apple Calendar, six widgets, and no data collection."
   />
   <meta property="og:url" content="https://solrim.app/" />
-  <!-- Uncomment when you add a 1200x630 social preview image to assets/og-image.png -->
-  <!-- <meta property="og:image" content="https://solrim.app/assets/og-image.png" /> -->
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Solrim — 24-Hour Daylight Calendar for iPhone" />
@@ -29,7 +26,6 @@
     name="twitter:description"
     content="See your calendar alongside daylight, twilight, and night on one 24-hour clock. Works offline with no account needed."
   />
-  <!-- <meta name="twitter:image" content="https://solrim.app/assets/og-image.png" /> -->
 
   <link
     rel="icon"
@@ -37,7 +33,7 @@
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2308111E'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%231D2D49' stroke-width='5'/%3E%3Cpath d='M 11 32 A 21 21 0 0 1 53 32' fill='none' stroke='%23FFE799' stroke-width='5.5' stroke-linecap='round'/%3E%3Cpath d='M 11 32 A 21 21 0 0 0 18 47' fill='none' stroke='%23F59E42' stroke-width='4.5' stroke-linecap='round'/%3E%3Cline x1='32' y1='20' x2='32' y2='9' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='11' r='3.5' fill='%23FFFFFF' stroke='%2308111E' stroke-width='1.5'/%3E%3C/svg%3E"
   />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 
   <script type="application/ld+json">
     {
@@ -53,7 +49,6 @@
 </head>
 <body>
   <div id="top" class="hero-stage">
-    <!-- Living Alpine Backdrop -->
     <div class="sky-backdrop" aria-hidden="true">
       <svg
         id="alpine-svg"
@@ -217,7 +212,6 @@
       <div class="hero-bottom-seam"></div>
     </div>
 
-    <!-- Top Navigation -->
     <header class="site-header">
       <a class="wordmark" href="#top" aria-label="Solrim home">SOLRIM</a>
       <nav class="site-nav" aria-label="Primary navigation">
@@ -227,7 +221,6 @@
       </nav>
     </header>
 
-    <!-- Hero Content + Live Interactive Dial -->
     <section class="hero-content" aria-label="Solrim preview">
       <div class="hero-copy">
         <p class="eyebrow">SOLRIM FOR IPHONE</p>
@@ -256,7 +249,6 @@
         <p class="hero-trust">Works offline &middot; No account needed &middot; No data collected</p>
       </div>
 
-      <!-- Interactive 24h Dial -->
       <div class="dial-stage">
         <div class="dial-top-readout">
           <div id="today-eyebrow" class="today-eyebrow">TODAY</div>
@@ -301,7 +293,6 @@
             <g id="dialNeedleGroup"></g>
           </svg>
 
-          <!-- Center Hub (Clock / Solar / Lunar) -->
           <div id="dial-hub" class="dial-hub" aria-live="polite">
             <div id="hub-clock-view" class="hub-view">
               <div class="hub-sync-row">
@@ -364,16 +355,13 @@
 
           <p class="dial-hint">Drag the ring to look ahead &middot; Tap center for sun &amp; moon</p>
 
-          <!-- Quiet Theme Switcher -->
           <div class="theme-switcher" role="radiogroup" aria-label="Preview theme">
             <button type="button" class="theme-option is-active" role="radio" aria-checked="true" data-theme-choice="alpine">
               Alpine
             </button>
-            <span class="theme-sep" aria-hidden="true">&middot;</span>
             <button type="button" class="theme-option" role="radio" aria-checked="false" data-theme-choice="dark">
               Dark
             </button>
-            <span class="theme-sep" aria-hidden="true">&middot;</span>
             <button type="button" class="theme-option" role="radio" aria-checked="false" data-theme-choice="light">
               Light
             </button>
@@ -383,7 +371,6 @@
     </section>
   </div>
 
-  <!-- Main Content -->
   <main class="page-main">
     <section id="features" class="spec-section" aria-labelledby="features-heading">
       <div class="section-header">
@@ -510,6 +497,6 @@
     </div>
   </footer>
 
-  <script src="app.js" defer></script>
+  <script src="app.js?v=2" defer></script>
 </body>
 </html>
