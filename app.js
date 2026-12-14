@@ -1,26 +1,25 @@
 /* ==========================================================================
-   Solrim Web — Living Alpine Atmosphere & Interactive 24h Dial Preview
-   Zero external dependencies. Runs 100% locally in the browser.
+   Solrim Web — Interactive 24-Hour Daylight Clock & Theme Preview
+   Runs completely locally in the browser with zero external dependencies.
    ========================================================================== */
 
 (() => {
   'use strict';
 
-  // --------------------------------------------------------------------------
-  // LAUNCH SWITCH: Paste your live Apple App Store URL below once approved.
-  // Leaving this empty cleanly displays "Coming Soon on the App Store".
-  // --------------------------------------------------------------------------
+  // Paste your live App Store URL once approved. Leaving this empty displays
+  // "Coming Soon on the App Store".
   const APP_STORE_URL = '';
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const HUB_AUTO_RESET_MS = 3000;
 
-  // Standard mid-latitude reference for instant, permission-free web preview
+  // Mid-latitude reference for instant, permission-free web preview
   const DEMO_LAT = 48.0;
   const DEMO_WAKE_MIN = 7 * 60;
   const DEMO_SLEEP_MIN = 23 * 60;
 
-  // Read-only sample schedule (demonstrates multi-lane overlap & reminder dot)
+  // Read-only sample schedule demonstrating overlapping lanes and a reminder
   const DEMO_EVENTS = [
     { id: 'ev1', title: 'Morning Run', startMinute: 450, endMinute: 510, color: '#60A5FA' },
     { id: 'ev2', title: 'Studio Review', startMinute: 600, endMinute: 690, color: '#818CF8' },
@@ -33,9 +32,8 @@
     { id: 'rem1', title: 'Evening walk', dueMinute: 1050, completed: false },
   ];
 
-  // Exact DIAL_TOKENS from src/theme/tokens.ts
   const DIAL_TOKENS = {
-    solarRingRadius: 0.90,
+    solarRingRadius: 0.9,
     tickInnerRadius: 0.795,
     tickOuterRadius: 0.835,
     eventRingRadius: 0.69,
@@ -54,56 +52,121 @@
     loupeRadius: 7.4,
   };
 
-  // Exact Alpine optical palette from src/theme/atmosphere.ts
-  const ALPINE_COLORS = {
-    deepNight: '#1D2D49',
-    nauticalTwilight: '#315482',
-    civilTwilight: '#946C9E',
-    goldenHour: '#F59E42',
-    daylight: '#FFE799',
-    wakeArc: '#7DD3FC',
-    sleepTrack: 'rgba(255, 255, 255, 0.18)',
-    needle: '#FFFFFF',
-    accent: '#FBBF24',
-    reminderDot: '#4ADE80',
-    textPrimary: '#FFFFFF',
-    textSecondary: 'rgba(241, 246, 252, 0.84)',
-    textMuted: 'rgba(216, 229, 243, 0.62)',
-    pastDeltaGrey: '#94A3B8',
+  const THEMES = {
+    alpine: {
+      isLight: false,
+      showBacking: true,
+      bg: '#080F1B',
+      deepNight: '#1D2D49',
+      nauticalTwilight: '#315482',
+      civilTwilight: '#946C9E',
+      goldenHour: '#F59E42',
+      daylight: '#FFE799',
+      wakeArc: '#7DD3FC',
+      sleepTrack: 'rgba(255, 255, 255, 0.18)',
+      sleepDotFill: '#0B1422',
+      needle: '#FFFFFF',
+      loupeHalo: 'rgba(4, 10, 20, 0.62)',
+      accent: '#FBBF24',
+      reminderDot: '#4ADE80',
+      textPrimary: '#FFFFFF',
+      textSecondary: 'rgba(241, 246, 252, 0.84)',
+      textMuted: 'rgba(216, 229, 243, 0.62)',
+      pastDeltaColor: '#94A3B8',
+      spentWedgeOpacity: 0.54,
+      hubGlowStart: 0.21,
+      hubGlowMid: 0.09,
+      hubGlowRing: 0.34,
+      moonBackingFill: 'rgba(255, 255, 255, 0.10)',
+      moonBackingStroke: 'rgba(255, 255, 255, 0.22)',
+    },
+    dark: {
+      isLight: false,
+      showBacking: false,
+      bg: '#000000',
+      deepNight: '#1E293B',
+      nauticalTwilight: '#334155',
+      civilTwilight: '#92400E',
+      goldenHour: '#F59E0B',
+      daylight: '#FDE68A',
+      wakeArc: '#94A3B8',
+      sleepTrack: 'rgba(255, 255, 255, 0.16)',
+      sleepDotFill: '#000000',
+      needle: '#FFFFFF',
+      loupeHalo: 'rgba(0, 0, 0, 0.72)',
+      accent: '#FBBF24',
+      reminderDot: '#4ADE80',
+      textPrimary: '#F8FAFC',
+      textSecondary: 'rgba(241, 245, 249, 0.78)',
+      textMuted: 'rgba(148, 163, 184, 0.68)',
+      pastDeltaColor: '#94A3B8',
+      spentWedgeOpacity: 0.52,
+      hubGlowStart: 0.18,
+      hubGlowMid: 0.08,
+      hubGlowRing: 0.3,
+      moonBackingFill: 'rgba(255, 255, 255, 0.10)',
+      moonBackingStroke: 'rgba(255, 255, 255, 0.20)',
+    },
+    light: {
+      isLight: true,
+      showBacking: false,
+      bg: '#FFFFFF',
+      deepNight: '#CBD5E1',
+      nauticalTwilight: '#94A3B8',
+      civilTwilight: '#FDBA74',
+      goldenHour: '#D97706',
+      daylight: '#F59E0B',
+      wakeArc: '#64748B',
+      sleepTrack: 'rgba(9, 13, 22, 0.14)',
+      sleepDotFill: '#FFFFFF',
+      needle: '#090D16',
+      loupeHalo: 'rgba(255, 255, 255, 0.85)',
+      accent: '#D97706',
+      reminderDot: '#16A34A',
+      textPrimary: '#090D16',
+      textSecondary: 'rgba(9, 13, 22, 0.74)',
+      textMuted: 'rgba(9, 13, 22, 0.46)',
+      pastDeltaColor: '#64748B',
+      spentWedgeOpacity: 0.07,
+      hubGlowStart: 0.14,
+      hubGlowMid: 0.06,
+      hubGlowRing: 0.26,
+      moonBackingFill: 'rgba(9, 13, 22, 0.10)',
+      moonBackingStroke: 'rgba(9, 13, 22, 0.22)',
+    },
   };
 
-  // Exact Alpine Horizon Scene geometry & elevation stops from alpineHorizon.ts
+  // Lowered horizon framing so the dial rests cleanly above the Alpine skyline
   const SCENE = {
     viewBoxWidth: 393,
     viewBoxHeight: 852,
-    horizonY: 590,
+    horizonY: 622,
 
-    // Core 0..393 mountain ridges seamlessly extended into panoramic wings for wide viewports
     farPeaksRim:
-      'M -1200 584 L -1040 554 L -880 578 L -730 538 L -580 572 L -440 546 L -300 582 L -175 544 L -86 578 ' +
-      'L -6 604 L 26 576 L 54 544 L 84 568 L 116 534 L 154 576 L 196 592 L 236 572 L 274 526 L 308 558 L 340 538 L 372 568 L 399 586 ' +
-      'L 468 552 L 542 578 L 624 536 L 716 574 L 826 542 L 948 580 L 1090 546 L 1250 576 L 1430 550 L 1600 584',
+      'M -1200 616 L -1040 586 L -880 610 L -730 570 L -580 604 L -440 578 L -300 614 L -175 576 L -86 610 ' +
+      'L -6 636 L 26 608 L 54 576 L 84 600 L 116 566 L 154 608 L 196 624 L 236 604 L 274 558 L 308 590 L 340 570 L 372 600 L 399 618 ' +
+      'L 468 584 L 542 610 L 624 568 L 716 606 L 826 574 L 948 612 L 1090 578 L 1250 608 L 1430 582 L 1600 616',
 
     midRidgeRim:
-      'M -1200 618 L -980 604 L -760 624 L -560 602 L -370 628 L -200 604 L -94 620 ' +
-      'L -6 626 L 42 598 L 84 612 L 164 606 L 222 636 L 294 600 L 352 624 L 399 608 ' +
-      'L 474 622 L 566 604 L 688 630 L 818 606 L 968 626 L 1148 608 L 1368 624 L 1600 614',
+      'M -1200 650 L -980 636 L -760 656 L -560 634 L -370 660 L -200 636 L -94 652 ' +
+      'L -6 658 L 42 630 L 84 644 L 164 638 L 222 668 L 294 632 L 352 656 L 399 640 ' +
+      'L 474 654 L 566 636 L 688 662 L 818 638 L 968 658 L 1148 640 L 1368 656 L 1600 646',
 
     nearRidgeRim:
-      'M -1200 636 L -920 622 L -660 644 L -420 626 L -220 644 L -92 628 ' +
-      'L -6 640 L 42 626 L 112 648 L 198 636 L 274 648 L 334 612 L 366 610 L 399 622 ' +
-      'L 480 638 L 584 620 L 724 644 L 884 624 L 1084 642 L 1324 626 L 1600 638',
+      'M -1200 668 L -920 654 L -660 676 L -420 658 L -220 676 L -92 660 ' +
+      'L -6 672 L 42 658 L 112 680 L 198 668 L 274 680 L 334 644 L 366 642 L 399 654 ' +
+      'L 480 670 L 584 652 L 724 676 L 884 656 L 1084 674 L 1324 658 L 1600 670',
 
     foregroundRim:
-      'M -1200 692 Q -960 680 -720 696 Q -480 708 -240 688 Q -120 676 -6 676 ' +
-      'Q 38 692 98 704 Q 198 712 296 704 T 399 698 ' +
-      'Q 560 688 740 704 Q 980 712 1260 694 Q 1440 686 1600 696',
+      'M -1200 724 Q -960 712 -720 728 Q -480 740 -240 720 Q -120 708 -6 708 ' +
+      'Q 38 724 98 736 Q 198 744 296 736 T 399 730 ' +
+      'Q 560 720 740 736 Q 980 744 1260 726 Q 1440 718 1600 728',
 
     farPeakFacets: [
-      'M 54 544 L 84 568 L 62 592 L 46 574 Z',
-      'M 116 534 L 154 576 L 122 594 L 106 566 Z',
-      'M 274 526 L 308 558 L 284 588 L 260 564 Z',
-      'M 340 538 L 372 568 L 348 594 L 328 570 Z',
+      'M 54 576 L 84 600 L 62 624 L 46 606 Z',
+      'M 116 566 L 154 608 L 122 626 L 106 598 Z',
+      'M 274 558 L 308 590 L 284 620 L 260 596 Z',
+      'M 340 570 L 372 600 L 348 626 L 328 602 Z',
     ],
 
     stars: [
@@ -136,14 +199,14 @@
       { x: 365, y: 200, r: 0.7, opacity: 0.54, tint: '#D9EEFF' },
       { x: 344, y: 202, r: 0.65, opacity: 0.48, tint: '#D9EEFF' },
       // Orion
-      { x: 24, y: 444, r: 1.4, opacity: 0.92, tint: '#FFD8B0', bright: true },
-      { x: 68, y: 452, r: 1.15, opacity: 0.82, tint: '#E2F0FF' },
-      { x: 38, y: 482, r: 1.1, opacity: 0.84, tint: '#E8F3FF' },
-      { x: 48, y: 478, r: 1.2, opacity: 0.88, tint: '#EEF6FF', bright: true },
-      { x: 58, y: 474, r: 1.05, opacity: 0.82, tint: '#E8F3FF' },
-      { x: 32, y: 516, r: 0.95, opacity: 0.7 },
-      { x: 74, y: 510, r: 1.45, opacity: 0.94, tint: '#D4EAFF', bright: true },
-      // Core field stars
+      { x: 24, y: 468, r: 1.4, opacity: 0.92, tint: '#FFD8B0', bright: true },
+      { x: 68, y: 476, r: 1.15, opacity: 0.82, tint: '#E2F0FF' },
+      { x: 38, y: 506, r: 1.1, opacity: 0.84, tint: '#E8F3FF' },
+      { x: 48, y: 502, r: 1.2, opacity: 0.88, tint: '#EEF6FF', bright: true },
+      { x: 58, y: 498, r: 1.05, opacity: 0.82, tint: '#E8F3FF' },
+      { x: 32, y: 540, r: 0.95, opacity: 0.7 },
+      { x: 74, y: 534, r: 1.45, opacity: 0.94, tint: '#D4EAFF', bright: true },
+      // Field stars
       { x: 146, y: 34, r: 0.7, opacity: 0.4 },
       { x: 226, y: 54, r: 0.75, opacity: 0.44 },
       { x: 136, y: 130, r: 0.75, opacity: 0.4 },
@@ -153,11 +216,11 @@
       { x: 18, y: 312, r: 0.7, opacity: 0.38 },
       { x: 374, y: 304, r: 0.8, opacity: 0.46 },
       { x: 368, y: 392, r: 0.8, opacity: 0.46 },
-      { x: 356, y: 478, r: 0.85, opacity: 0.5 },
-      { x: 298, y: 492, r: 0.8, opacity: 0.46 },
-      { x: 236, y: 518, r: 0.75, opacity: 0.42 },
-      { x: 152, y: 514, r: 0.75, opacity: 0.4 },
-      // Panoramic wing field stars (visible on wide desktop screens)
+      { x: 356, y: 500, r: 0.85, opacity: 0.5 },
+      { x: 298, y: 514, r: 0.8, opacity: 0.46 },
+      { x: 236, y: 540, r: 0.75, opacity: 0.42 },
+      { x: 152, y: 536, r: 0.75, opacity: 0.4 },
+      // Wide viewport stars
       { x: -72, y: 74, r: 1.1, opacity: 0.76, tint: '#E6F2FF' },
       { x: -135, y: 148, r: 0.9, opacity: 0.62 },
       { x: -210, y: 92, r: 1.3, opacity: 0.88, tint: '#FFF2DC', bright: true },
@@ -181,7 +244,7 @@
         id: 'mid-left-pine',
         depth: 'mid',
         x: 84,
-        y: 614,
+        y: 646,
         scale: 0.64,
         swayClass: 'pine-sway-mid',
         paths: [
@@ -192,7 +255,7 @@
         id: 'near-right-pine',
         depth: 'near',
         x: 348,
-        y: 612,
+        y: 644,
         scale: 1.0,
         swayClass: 'pine-sway-near',
         paths: [
@@ -204,7 +267,7 @@
         id: 'fg-left-pine',
         depth: 'foreground',
         x: 6,
-        y: 682,
+        y: 714,
         scale: 1.68,
         swayClass: 'pine-sway-fg',
         paths: [
@@ -250,7 +313,6 @@
     ],
   };
 
-  // Exact Nordic Aurora spectra from TransientAuroraLayer.tsx
   const AURORA_SPECTRA = [
     ['#34D399', '#10B981', '#065F46', '#2DD4BF', '#0EA5E9', '#1E3A8A'],
     ['#2DD4BF', '#38BDF8', '#1E3A8A', '#34D399', '#0284C7', '#172554'],
@@ -259,15 +321,15 @@
   ];
 
   // --------------------------------------------------------------------------
-  // Color & Math Helpers
+  // Helpers
   // --------------------------------------------------------------------------
 
   function svgEl(tag, attrs = {}) {
-    const el = document.createElementNS(SVG_NS, tag);
+    const node = document.createElementNS(SVG_NS, tag);
     for (const [k, v] of Object.entries(attrs)) {
-      el.setAttribute(k, String(v));
+      node.setAttribute(k, String(v));
     }
-    return el;
+    return node;
   }
 
   function parseHex(hex) {
@@ -298,13 +360,13 @@
     return stops[stops.length - 1][1];
   }
 
-  function getContinuousSolarColor(elevation) {
+  function getContinuousSolarColor(elevation, pal) {
     return sampleColorRamp(elevation, [
-      [-16, ALPINE_COLORS.deepNight],
-      [-10, ALPINE_COLORS.nauticalTwilight],
-      [-4.5, ALPINE_COLORS.civilTwilight],
-      [0.5, ALPINE_COLORS.goldenHour],
-      [10, ALPINE_COLORS.daylight],
+      [-16, pal.deepNight],
+      [-10, pal.nauticalTwilight],
+      [-4.5, pal.civilTwilight],
+      [0.5, pal.goldenHour],
+      [10, pal.daylight],
     ]);
   }
 
@@ -350,7 +412,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // Clean Standard Solar & Lunar Model (No Geolocation Prompt)
+  // Solar & Lunar Preview Model
   // --------------------------------------------------------------------------
 
   function getDayOfYear(date) {
@@ -360,8 +422,8 @@
 
   function computeSolarElevation(minuteOfDay, latDeg, dayOfYear) {
     const rad = Math.PI / 180;
-    const declDeg = -23.44 * Math.cos((2 * Math.PI / 365) * (dayOfYear + 10));
-    const hourAngleDeg = ((minuteOfDay - 720) / 4); // solar noon at 12:00
+    const declDeg = -23.44 * Math.cos(((2 * Math.PI) / 365) * (dayOfYear + 10));
+    const hourAngleDeg = (minuteOfDay - 720) / 4;
     const sinElev =
       Math.sin(latDeg * rad) * Math.sin(declDeg * rad) +
       Math.cos(latDeg * rad) * Math.cos(declDeg * rad) * Math.cos(hourAngleDeg * rad);
@@ -403,17 +465,15 @@
     };
   }
 
-  // Synodic lunar phase (0 = New, 0.5 = Full) + clean altitude/azimuth arc
   function computeLunarState(date, minuteOfDay) {
     const knownNewMoonMs = Date.UTC(2000, 0, 6, 18, 14, 0);
     const synodicDays = 29.53058867;
     const baseMidnight = new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
     const instantMs = baseMidnight + minuteOfDay * 60000;
     const daysSince = (instantMs - knownNewMoonMs) / 86400000;
-    const phase = ((daysSince % synodicDays) + synodicDays) % synodicDays / synodicDays;
+    const phase = (((daysSince % synodicDays) + synodicDays) % synodicDays) / synodicDays;
     const illumination = 0.5 * (1 - Math.cos(2 * Math.PI * phase));
 
-    // Lunar transit lags solar noon by phase * 24h
     const transitMin = (720 + phase * 1440) % 1440;
     let delta = minuteOfDay - transitMin;
     if (delta > 720) delta -= 1440;
@@ -454,7 +514,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // Polar SVG Geometry Helpers (Matches DaylightDial.tsx)
+  // Polar Geometry Helpers
   // --------------------------------------------------------------------------
 
   const DIAL_SIZE = 340;
@@ -465,7 +525,7 @@
 
   function minuteToAngleDeg(minute) {
     const frac = Math.max(0, Math.min(1, minute / 1440));
-    return 90 + frac * 360; // midnight at bottom (6 o'clock)
+    return 90 + frac * 360;
   }
 
   function polarToCartesian(cx, cy, r, angleDeg) {
@@ -489,7 +549,6 @@
     return `M ${cx.toFixed(2)} ${cy.toFixed(2)} L ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r.toFixed(2)} ${r.toFixed(2)} 0 ${largeArc} 1 ${end.x.toFixed(2)} ${end.y.toFixed(2)} Z`;
   }
 
-  // Assign lanes to overlapping demo events (exact algorithm from DaylightDial.tsx)
   function layoutEventLanes(events) {
     const sorted = [...events].sort((a, b) => a.startMinute - b.startMinute || a.endMinute - b.endMinute);
     const laneEnds = [];
@@ -589,6 +648,7 @@
 
     hubClockView: document.getElementById('hub-clock-view'),
     hubSolarView: document.getElementById('hub-solar-view'),
+    hubLunarView: document.getElementById('hub-lunar-view'),
     hubLiveDot: document.getElementById('hub-live-dot'),
     hubEyebrow: document.getElementById('hub-eyebrow'),
     hubClock: document.getElementById('hub-clock'),
@@ -596,20 +656,24 @@
     solarCountdownEyebrow: document.getElementById('solar-countdown-eyebrow'),
     solarCountdownPrimary: document.getElementById('solar-countdown-primary'),
     solarCountdownSecondary: document.getElementById('solar-countdown-secondary'),
+    solarAngleReadout: document.getElementById('solar-angle-readout'),
+    hubMoonBacking: document.getElementById('hub-moon-backing'),
+    hubMoonLit: document.getElementById('hub-moon-lit'),
+    hubLunarPhase: document.getElementById('hub-lunar-phase'),
+    hubLunarMeta: document.getElementById('hub-lunar-meta'),
 
-    astroWhisper: document.getElementById('astro-whisper'),
+    scheduleGlance: document.getElementById('schedule-glance'),
     solarTimesRow: document.getElementById('solar-times-row'),
     sunriseReadout: document.getElementById('sunrise-readout'),
     sunsetReadout: document.getElementById('sunset-readout'),
     returnNowBtn: document.getElementById('return-now-btn'),
-    nowArrowLeft: document.getElementById('now-arrow-left'),
-    nowArrowRight: document.getElementById('now-arrow-right'),
-    nowClockReadout: document.getElementById('now-clock-readout'),
+    returnNowIcon: document.getElementById('return-now-icon'),
+    themeButtons: Array.from(document.querySelectorAll('[data-theme-choice]')),
     themeColorMeta: document.querySelector('meta[name="theme-color"]'),
   };
 
   // --------------------------------------------------------------------------
-  // App Store CTA Wiring
+  // App Store CTA
   // --------------------------------------------------------------------------
 
   function initCTA() {
@@ -628,7 +692,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // Build Static Alpine SVG Geometry Once
+  // Static Alpine Geometry
   // --------------------------------------------------------------------------
 
   const pineNodes = [];
@@ -651,7 +715,6 @@
       facetNodes.push(p);
     });
 
-    // Render constellations & stars
     SCENE.stars.forEach((st) => {
       const fill = st.tint || '#EEF5FF';
       if (st.bright) {
@@ -671,7 +734,6 @@
       }));
     });
 
-    // Render 3 Alpine pines in their exact depth planes
     const targetByDepth = {
       mid: el.foliageMidGroup,
       near: el.foliageNearGroup,
@@ -683,7 +745,6 @@
         transform: `translate(${spec.x}, ${spec.y}) scale(${spec.scale})`,
       });
       const swayWrap = svgEl('g', { class: spec.swayClass });
-      // Shift root pivot (26, 42) to origin (0, 0) so CSS rotation anchors in the ridge
       const localShift = svgEl('g', { transform: 'translate(-26, -42)' });
 
       const rimGroup = svgEl('g', { opacity: 0 });
@@ -704,7 +765,6 @@
     });
   }
 
-  // Responsive Alpine viewBox framing: crisp 1:1 on iPhone, panoramic sky+ridges on desktop
   function syncAlpineViewport() {
     const rect = el.heroStage.getBoundingClientRect();
     const w = Math.max(1, rect.width);
@@ -736,22 +796,26 @@
   }
 
   // --------------------------------------------------------------------------
-  // State & Live Clock
+  // State
   // --------------------------------------------------------------------------
 
   const nowDate = new Date();
   const solarDay = buildSolarDay(nowDate);
+  let activeTheme = 'alpine';
   let currentMinute = nowDate.getHours() * 60 + nowDate.getMinutes();
   let activeMinute = currentMinute;
   let isManual = false;
-  let hubMode = 'clock';
+  let hubMode = 'clock'; // 'clock' | 'solar' | 'lunar'
   let hubResetTimer = null;
   let lastElevation = 0;
   let lastStarOpacity = 0;
   let lastMidRidgeColor = '#132037';
   let heroVisible = true;
 
-  // Format date eyebrow (matches TodayScreen.tsx)
+  function getPalette() {
+    return THEMES[activeTheme] || THEMES.alpine;
+  }
+
   function formatTodayEyebrow(date) {
     const weekday = date.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase();
     const month = date.toLocaleDateString('en-US', { month: 'short' }).toUpperCase();
@@ -759,10 +823,46 @@
   }
 
   // --------------------------------------------------------------------------
-  // Render Static Dial Layers (Solar Arc, Spent Wedge, Ticks, Wake Ring)
+  // Theme Switching
+  // --------------------------------------------------------------------------
+
+  function setTheme(nextTheme) {
+    if (!THEMES[nextTheme] || nextTheme === activeTheme) return;
+    activeTheme = nextTheme;
+    document.documentElement.dataset.theme = activeTheme;
+
+    el.themeButtons.forEach((btn) => {
+      const isSelected = btn.dataset.themeChoice === activeTheme;
+      btn.classList.toggle('is-active', isSelected);
+      btn.setAttribute('aria-checked', String(isSelected));
+    });
+
+    if (activeTheme !== 'alpine') {
+      el.auroraGroup.setAttribute('opacity', '0');
+      el.meteorGroup.setAttribute('opacity', '0');
+      el.birdsGroup.setAttribute('opacity', '0');
+      el.starGlintGroup.setAttribute('opacity', '0');
+    }
+
+    renderDialStaticLayer();
+    renderAll();
+  }
+
+  function initThemeSwitcher() {
+    el.themeButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setTheme(btn.dataset.themeChoice);
+      });
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // Static Dial Layers
   // --------------------------------------------------------------------------
 
   function renderDialStaticLayer() {
+    const pal = getPalette();
+    el.dialBacking.setAttribute('opacity', pal.showBacking ? '1' : '0');
     el.dialStaticLayer.innerHTML = '';
 
     const zeroDeg = minuteToAngleDeg(0);
@@ -770,7 +870,7 @@
     const aheadStartDeg = zeroDeg + pastSweepDeg;
     const aheadSweepDeg = 360 - pastSweepDeg;
 
-    if (aheadSweepDeg >= 0.4) {
+    if (aheadSweepDeg >= 0.4 && !pal.isLight) {
       el.dialStaticLayer.appendChild(svgEl('path', {
         d: describeWedge(CX, CY, OUTER_R * 0.985, aheadStartDeg, aheadSweepDeg),
         fill: '#DCEBFF',
@@ -778,14 +878,13 @@
       }));
     }
 
-    // Continuous 24h solar elevation ring
     const solarGroup = svgEl('g');
     solarDay.samples.forEach((sample) => {
       const startDeg = minuteToAngleDeg(sample.minute);
       const endDeg = startDeg + 2.85;
       solarGroup.appendChild(svgEl('path', {
         d: describeArc(CX, CY, OUTER_R * DIAL_TOKENS.solarRingRadius, startDeg, endDeg),
-        stroke: getContinuousSolarColor(sample.elevation),
+        stroke: getContinuousSolarColor(sample.elevation, pal),
         'stroke-width': getContinuousSolarStroke(sample.elevation).toFixed(2),
         'stroke-linecap': 'butt',
         fill: 'none',
@@ -793,34 +892,30 @@
     });
     el.dialStaticLayer.appendChild(solarGroup);
 
-    // Spent-day dimming wedge
     if (pastSweepDeg >= 0.4) {
       el.dialStaticLayer.appendChild(svgEl('path', {
         d: describeWedge(CX, CY, OUTER_R * 0.985, zeroDeg, pastSweepDeg),
         fill: '#01040A',
-        opacity: 0.54,
+        opacity: pal.spentWedgeOpacity,
       }));
     }
 
-    // Midnight seam
     const zIn = polarToCartesian(CX, CY, OUTER_R * 0.56, zeroDeg);
     const zOut = polarToCartesian(CX, CY, OUTER_R * 0.99, zeroDeg);
     el.dialStaticLayer.appendChild(svgEl('line', {
       x1: zIn.x, y1: zIn.y, x2: zOut.x, y2: zOut.y,
-      stroke: '#FFFFFF', 'stroke-width': 1, opacity: 0.26,
+      stroke: pal.textPrimary, 'stroke-width': 1, opacity: 0.26,
     }));
 
-    // Live-now seam
     if (pastSweepDeg >= 0.4 && aheadSweepDeg >= 0.4) {
       const nIn = polarToCartesian(CX, CY, OUTER_R * 0.44, aheadStartDeg);
       const nOut = polarToCartesian(CX, CY, OUTER_R * 0.985, aheadStartDeg);
       el.dialStaticLayer.appendChild(svgEl('line', {
         x1: nIn.x, y1: nIn.y, x2: nOut.x, y2: nOut.y,
-        stroke: '#FFFFFF', 'stroke-width': 1.2, opacity: 0.36,
+        stroke: pal.textPrimary, 'stroke-width': 1.2, opacity: 0.36,
       }));
     }
 
-    // Sunrise & sunset ticks
     [solarDay.sunriseMinute, solarDay.sunsetMinute].forEach((m) => {
       if (m === null) return;
       const deg = minuteToAngleDeg(m);
@@ -828,11 +923,10 @@
       const p2 = polarToCartesian(CX, CY, OUTER_R * (DIAL_TOKENS.solarRingRadius + 0.055), deg);
       el.dialStaticLayer.appendChild(svgEl('line', {
         x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
-        stroke: '#FFFFFF', 'stroke-width': 1.6, 'stroke-linecap': 'round', opacity: 0.85,
+        stroke: pal.textPrimary, 'stroke-width': 1.6, 'stroke-linecap': 'round', opacity: 0.85,
       }));
     });
 
-    // Hour ticks & cardinal labels
     [0, 3, 6, 9, 12, 15, 18, 21].forEach((h) => {
       const deg = minuteToAngleDeg(h * 60);
       const isMidnight = h === 0;
@@ -848,7 +942,7 @@
 
       el.dialStaticLayer.appendChild(svgEl('line', {
         x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
-        stroke: isMidnight ? '#FFFFFF' : isCardinal ? ALPINE_COLORS.textSecondary : ALPINE_COLORS.textMuted,
+        stroke: isMidnight ? pal.textPrimary : isCardinal ? pal.textSecondary : pal.textMuted,
         'stroke-width': isMidnight ? 1.75 : isCardinal ? 1.5 : 1,
         'stroke-linecap': 'round',
         opacity: isMidnight ? 0.92 : isCardinal ? 0.88 : 0.55,
@@ -859,7 +953,7 @@
         const text = svgEl('text', {
           x: lbl.x.toFixed(2),
           y: (lbl.y + 3.8).toFixed(2),
-          fill: isMidnight ? '#FFFFFF' : ALPINE_COLORS.textSecondary,
+          fill: isMidnight ? pal.textPrimary : pal.textSecondary,
           'font-size': 11,
           'font-weight': 700,
           'text-anchor': 'middle',
@@ -880,31 +974,38 @@
 
     el.dialWakeLayer.appendChild(svgEl('circle', {
       cx: CX, cy: CY, r: wakeR.toFixed(2),
-      stroke: ALPINE_COLORS.sleepTrack, 'stroke-width': 1.5, 'stroke-dasharray': '2,5',
+      stroke: pal.sleepTrack, 'stroke-width': 1.5, 'stroke-dasharray': '2,5',
       fill: 'none', opacity: 0.75,
     }));
     el.dialWakeLayer.appendChild(svgEl('path', {
       d: describeArc(CX, CY, wakeR, wakeStart, wakeEnd),
-      stroke: ALPINE_COLORS.wakeArc, 'stroke-width': DIAL_TOKENS.wakeStroke,
+      stroke: pal.wakeArc, 'stroke-width': DIAL_TOKENS.wakeStroke,
       'stroke-linecap': 'round', fill: 'none', opacity: 0.62,
     }));
     el.dialWakeLayer.appendChild(svgEl('circle', {
-      cx: wakePt.x, cy: wakePt.y, r: 2.5, fill: ALPINE_COLORS.wakeArc, opacity: 0.95,
+      cx: wakePt.x, cy: wakePt.y, r: 2.5, fill: pal.wakeArc, opacity: 0.95,
     }));
     el.dialWakeLayer.appendChild(svgEl('circle', {
-      cx: sleepPt.x, cy: sleepPt.y, r: 2.5, fill: '#0B1422',
-      stroke: ALPINE_COLORS.wakeArc, 'stroke-width': 1.6, opacity: 0.95,
+      cx: sleepPt.x, cy: sleepPt.y, r: 2.5, fill: pal.sleepDotFill,
+      stroke: pal.wakeArc, 'stroke-width': 1.6, opacity: 0.95,
     }));
   }
 
   // --------------------------------------------------------------------------
-  // Render Dynamic Atmosphere + Dial Frame
+  // Dynamic Atmosphere & Dial Frame
   // --------------------------------------------------------------------------
 
   function updateAtmosphere(minute) {
     const elev = computeSolarElevation(minute, DEMO_LAT, solarDay.doy);
     const moon = computeLunarState(nowDate, minute);
     lastElevation = elev;
+
+    if (activeTheme !== 'alpine') {
+      if (el.themeColorMeta) {
+        el.themeColorMeta.setAttribute('content', activeTheme === 'light' ? '#ffffff' : '#000000');
+      }
+      return { elev, moon };
+    }
 
     const skyTop = sampleColorRamp(elev, SCENE.skyTopStops);
     const skyMid = sampleColorRamp(elev, SCENE.skyMidStops);
@@ -917,8 +1018,7 @@
     const sunGlowColor = sampleColorRamp(elev, SCENE.sunGlowStops);
     lastMidRidgeColor = midRidge;
 
-    // Sync body anchor & iOS Safari chrome theme-color
-    document.documentElement.style.setProperty('--fg-anchor', foreground);
+    document.documentElement.style.setProperty('--alpine-fg', foreground);
     if (el.themeColorMeta) el.themeColorMeta.setAttribute('content', skyTop);
 
     const isDaylight = elev >= 1.5;
@@ -931,13 +1031,11 @@
       isDaylight ? 'rgba(255, 255, 255, 0.22)' : 'rgba(255, 255, 255, 0.14)'
     );
 
-    // Sky stops
     el.skyStop0.setAttribute('stop-color', skyTop);
     el.skyStop1.setAttribute('stop-color', skyMid);
     el.skyStop2.setAttribute('stop-color', skyHorizon);
     el.skyStop3.setAttribute('stop-color', skyHorizon);
 
-    // Sun choreography (matches atmosphere.ts)
     const deltaNoon = minute - solarDay.solarNoonMinute;
     const halfDaySpan =
       solarDay.sunriseMinute !== null && solarDay.sunsetMinute !== null
@@ -949,7 +1047,7 @@
     let sunY;
     if (elev >= -0.833) {
       const elevNorm = Math.pow(Math.min(1, (elev + 0.833) / 46), 0.6);
-      sunY = SCENE.horizonY - elevNorm * 470;
+      sunY = SCENE.horizonY - elevNorm * 490;
     } else {
       const belowNorm = Math.min(1, (-0.833 - elev) / 10);
       sunY = SCENE.horizonY + belowNorm * 95;
@@ -975,13 +1073,12 @@
     el.sunCoronaMid.setAttribute('stop-color', sunGlowColor);
     el.sunCoronaEdge.setAttribute('stop-color', sunGlowColor);
 
-    // Moon choreography
     const moonXProgress = Math.max(-1.08, Math.min(1.08, moon.azimuthOffsetDeg / 110));
     const moonX = SCENE.viewBoxWidth * (0.5 + moonXProgress * 0.4);
     let moonY;
     if (moon.altitude >= 0) {
       const altNorm = Math.pow(Math.min(1, moon.altitude / 62), 0.62);
-      moonY = SCENE.horizonY - altNorm * 465;
+      moonY = SCENE.horizonY - altNorm * 485;
     } else {
       const belowNorm = Math.min(1, -moon.altitude / 12);
       moonY = SCENE.horizonY + belowNorm * 95;
@@ -1008,19 +1105,16 @@
     el.moonLit.setAttribute('d', describeMoonLitPath(moonX, moonY, 13.5, moon.phase));
     el.moonLit.setAttribute('opacity', moonLitOpacity.toFixed(3));
 
-    // Stars
     const starOpacity = Math.max(0, Math.min(1, (-elev - 1.2) / 8.5));
     lastStarOpacity = starOpacity;
     el.starsGroup.setAttribute('opacity', starOpacity.toFixed(3));
 
-    // Terrain layers
     el.farPeaksFill.setAttribute('fill', farPeaks);
     facetNodes.forEach((p) => p.setAttribute('fill', farFacets));
     el.midRidgeFill.setAttribute('fill', midRidge);
     el.nearRidgeFill.setAttribute('fill', nearRidge);
     el.foregroundFill.setAttribute('fill', foreground);
 
-    // Directional moonlight rims & terrain bounce
     const moonFrac = Math.max(0.06, Math.min(0.94, moonX / SCENE.viewBoxWidth));
     const p0 = `${Math.round(Math.max(0, moonFrac - 0.36) * 100)}%`;
     const p1 = `${Math.round(moonFrac * 100)}%`;
@@ -1042,7 +1136,6 @@
     el.bounceStop0.setAttribute('stop-opacity', (ml > 0.03 ? ml * 0.14 : 0).toFixed(3));
     el.bounceStop1.setAttribute('stop-opacity', (ml > 0.03 ? ml * 0.04 : 0).toFixed(3));
 
-    // Foliage depth colors & moonlight rim
     const depthColor = { mid: midRidge, near: nearRidge, foreground };
     pineNodes.forEach(({ spec, rimGroup, bodyGroup }) => {
       const col = depthColor[spec.depth];
@@ -1055,7 +1148,6 @@
       rimGroup.setAttribute('transform', `translate(${(dir * 0.95).toFixed(2)}, -0.75)`);
     });
 
-    // Clear night-only effects immediately when scrubbed into daylight
     if (elev > -6.5) el.auroraGroup.setAttribute('opacity', '0');
     if (elev > -5.5) el.meteorGroup.setAttribute('opacity', '0');
     if (elev < -2.5) el.birdsGroup.setAttribute('opacity', '0');
@@ -1063,22 +1155,123 @@
     return { elev, moon };
   }
 
+  function renderScheduleGlance(minute, activeEvents, activeReminder, pal) {
+    el.scheduleGlance.innerHTML = '';
+
+    const jumpTo = (targetMinute) => {
+      isManual = true;
+      activeMinute = clampMinute(targetMinute);
+      renderAll();
+    };
+
+    const makeEventRow = (ev, eyebrow, isLive, timeLabel) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'glance-btn';
+      btn.addEventListener('click', () => jumpTo(ev.startMinute));
+
+      const dot = document.createElement('span');
+      dot.className = 'glance-dot';
+      dot.style.backgroundColor = ev.color;
+      btn.appendChild(dot);
+
+      if (eyebrow) {
+        const eb = document.createElement('span');
+        eb.className = isLive ? 'glance-eyebrow is-live' : 'glance-eyebrow';
+        eb.textContent = eyebrow;
+        btn.appendChild(eb);
+      }
+
+      const tm = document.createElement('span');
+      tm.className = 'glance-time';
+      tm.textContent = timeLabel;
+      btn.appendChild(tm);
+
+      const title = document.createElement('span');
+      title.className = 'glance-title';
+      title.textContent = ev.title;
+      btn.appendChild(title);
+
+      el.scheduleGlance.appendChild(btn);
+    };
+
+    if (isManual && activeEvents.length > 0) {
+      const ev = activeEvents[0];
+      const liveNow = currentMinute >= ev.startMinute && currentMinute < ev.endMinute;
+      makeEventRow(
+        ev,
+        liveNow ? 'NOW' : null,
+        liveNow,
+        liveNow
+          ? `${formatDuration(Math.max(1, ev.endMinute - currentMinute))} left`
+          : formatClock(ev.startMinute)
+      );
+      return;
+    }
+
+    const liveEv = LANED_EVENTS.find((e) => currentMinute >= e.startMinute && currentMinute < e.endMinute);
+    if (liveEv) {
+      makeEventRow(liveEv, 'NOW', true, `${formatDuration(Math.max(1, liveEv.endMinute - currentMinute))} left`);
+      return;
+    }
+
+    const nextEv = LANED_EVENTS.find((e) => e.startMinute > currentMinute);
+    const nextRem = DEMO_REMINDERS.find((r) => !r.completed && r.dueMinute >= currentMinute);
+
+    if (nextEv && (!nextRem || nextEv.startMinute <= nextRem.dueMinute)) {
+      makeEventRow(nextEv, 'NEXT', false, formatClock(nextEv.startMinute));
+      return;
+    }
+
+    if (nextRem || activeReminder) {
+      const rem = activeReminder || nextRem;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'glance-btn';
+      btn.addEventListener('click', () => jumpTo(rem.dueMinute));
+
+      const ring = document.createElement('span');
+      ring.className = 'glance-rem-ring';
+      ring.style.borderColor = pal.reminderDot;
+
+      const eb = document.createElement('span');
+      eb.className = 'glance-eyebrow';
+      eb.textContent = 'NEXT';
+
+      const tm = document.createElement('span');
+      tm.className = 'glance-time';
+      tm.style.color = pal.reminderDot;
+      tm.textContent = formatClock(rem.dueMinute);
+
+      const title = document.createElement('span');
+      title.className = 'glance-title';
+      title.textContent = rem.title;
+
+      btn.append(ring, eb, tm, title);
+      el.scheduleGlance.appendChild(btn);
+      return;
+    }
+
+    const empty = document.createElement('span');
+    empty.className = 'glance-empty';
+    empty.textContent = 'No more events today';
+    el.scheduleGlance.appendChild(empty);
+  }
+
   function renderDialDynamic(minute, elev, moon) {
+    const pal = getPalette();
     const activeEvents = LANED_EVENTS.filter((e) => minute >= e.startMinute && minute <= e.endMinute);
     const activeIds = new Set(activeEvents.map((e) => e.id));
     const primaryEvent = activeEvents[0] || null;
     const activeReminder = !primaryEvent
       ? DEMO_REMINDERS.find((r) => Math.abs(r.dueMinute - minute) <= 18) || null
       : null;
-    const nextUpcoming = !primaryEvent && !activeReminder
-      ? LANED_EVENTS.find((e) => e.startMinute > minute) || null
-      : null;
 
-    if ((primaryEvent || activeReminder) && hubMode === 'solar') {
+    if ((primaryEvent || activeReminder) && hubMode !== 'clock') {
       setHubMode('clock');
     }
 
-    // Schedule arcs & reminder dot
+    // Schedule arcs & reminder dots
     el.dialScheduleLayer.innerHTML = '';
     LANED_EVENTS.forEach((ev) => {
       const r = OUTER_R * (DIAL_TOKENS.eventRingRadius - ev.lane * 0.046);
@@ -1111,33 +1304,36 @@
         cx: pt.x.toFixed(2),
         cy: pt.y.toFixed(2),
         r: isFocused ? DIAL_TOKENS.reminderDotRadius + 1.5 : DIAL_TOKENS.reminderDotRadius,
-        fill: ALPINE_COLORS.reminderDot,
-        stroke: ALPINE_COLORS.reminderDot,
+        fill: pal.reminderDot,
+        stroke: pal.reminderDot,
         'stroke-width': 1.6,
       }));
     });
 
-    // Subtle color-matched hub glow when needle rests on an event/reminder
+    // Subtle color-matched hub glow when focused on an event or reminder
     const focusColor =
       hubMode === 'clock'
         ? primaryEvent
           ? primaryEvent.color
           : activeReminder
-            ? ALPINE_COLORS.reminderDot
+            ? pal.reminderDot
             : null
         : null;
 
     if (focusColor) {
       el.hubGlow0.setAttribute('stop-color', focusColor);
+      el.hubGlow0.setAttribute('stop-opacity', String(pal.hubGlowStart));
       el.hubGlow1.setAttribute('stop-color', focusColor);
+      el.hubGlow1.setAttribute('stop-opacity', String(pal.hubGlowMid));
       el.hubGlow2.setAttribute('stop-color', focusColor);
       el.hubGlowRing.setAttribute('stroke', focusColor);
+      el.hubGlowRing.setAttribute('opacity', String(pal.hubGlowRing));
       el.dialHubGlowGroup.setAttribute('opacity', '1');
     } else {
       el.dialHubGlowGroup.setAttribute('opacity', '0');
     }
 
-    // Real-now marker while manually scrubbing
+    // Current-time marker while manually scrubbing
     const solarR = OUTER_R * DIAL_TOKENS.solarRingRadius;
     el.dialRealNowGroup.innerHTML = '';
     if (isManual) {
@@ -1147,17 +1343,17 @@
       const nOut = polarToCartesian(CX, CY, OUTER_R * (DIAL_TOKENS.solarRingRadius + 0.055), nowDeg);
       el.dialRealNowGroup.appendChild(svgEl('line', {
         x1: nIn.x, y1: nIn.y, x2: nOut.x, y2: nOut.y,
-        stroke: '#FFFFFF', 'stroke-width': 1.35, 'stroke-linecap': 'round',
+        stroke: pal.needle, 'stroke-width': 1.35, 'stroke-linecap': 'round',
       }));
       el.dialRealNowGroup.appendChild(svgEl('circle', {
-        cx: nDot.x, cy: nDot.y, r: 3.4, fill: '#FFFFFF',
+        cx: nDot.x, cy: nDot.y, r: 3.4, fill: pal.needle,
       }));
       el.dialRealNowGroup.setAttribute('opacity', '0.68');
     } else {
       el.dialRealNowGroup.setAttribute('opacity', '0');
     }
 
-    // Active needle or inspecting loupe reticle
+    // Active needle or inspection loupe
     el.dialNeedleGroup.innerHTML = '';
     const needleDeg = minuteToAngleDeg(minute);
     const nIn = polarToCartesian(CX, CY, OUTER_R * DIAL_TOKENS.needleInnerRatio, needleDeg);
@@ -1171,45 +1367,45 @@
 
       el.dialNeedleGroup.appendChild(svgEl('line', {
         x1: nIn.x, y1: nIn.y, x2: innerStop.x, y2: innerStop.y,
-        stroke: '#FFFFFF', 'stroke-width': 1.35, 'stroke-linecap': 'round', opacity: 0.78,
+        stroke: pal.needle, 'stroke-width': 1.35, 'stroke-linecap': 'round', opacity: 0.78,
       }));
       el.dialNeedleGroup.appendChild(svgEl('line', {
         x1: outerStart.x, y1: outerStart.y, x2: outerTip.x, y2: outerTip.y,
-        stroke: '#FFFFFF', 'stroke-width': 1.6, 'stroke-linecap': 'round', opacity: 0.95,
+        stroke: pal.needle, 'stroke-width': 1.6, 'stroke-linecap': 'round', opacity: 0.95,
       }));
       el.dialNeedleGroup.appendChild(svgEl('circle', {
         cx: sunDot.x, cy: sunDot.y, r: DIAL_TOKENS.loupeRadius,
-        fill: 'none', stroke: 'rgba(4, 10, 20, 0.62)', 'stroke-width': 3.6,
+        fill: 'none', stroke: pal.loupeHalo, 'stroke-width': 3.6,
       }));
       el.dialNeedleGroup.appendChild(svgEl('circle', {
         cx: sunDot.x, cy: sunDot.y, r: DIAL_TOKENS.loupeRadius,
-        fill: 'none', stroke: '#FFFFFF', 'stroke-width': 1.85,
+        fill: 'none', stroke: pal.needle, 'stroke-width': 1.85,
       }));
       el.dialNeedleGroup.appendChild(svgEl('circle', {
-        cx: sunDot.x, cy: sunDot.y, r: 1.7, fill: '#FFFFFF',
+        cx: sunDot.x, cy: sunDot.y, r: 1.7, fill: pal.needle,
       }));
     } else {
       el.dialNeedleGroup.appendChild(svgEl('line', {
         x1: nIn.x, y1: nIn.y, x2: nOut.x, y2: nOut.y,
-        stroke: '#FFFFFF', 'stroke-width': DIAL_TOKENS.needleStroke, 'stroke-linecap': 'round',
+        stroke: pal.needle, 'stroke-width': DIAL_TOKENS.needleStroke, 'stroke-linecap': 'round',
       }));
       el.dialNeedleGroup.appendChild(svgEl('circle', {
         cx: sunDot.x, cy: sunDot.y, r: DIAL_TOKENS.sunDotRadius,
-        fill: '#FFFFFF', stroke: '#080F1B', 'stroke-width': 2,
+        fill: pal.needle, stroke: pal.bg, 'stroke-width': 2,
       }));
     }
 
-    // Center hub readouts
+    // Center Hub: Clock View
     const delta = Math.round(minute - currentMinute);
     const isLive = !isManual;
     el.hubLiveDot.classList.toggle('is-hidden', !isLive);
     el.hubEyebrow.textContent = isLive ? 'NOW' : formatDeltaEyebrow(delta);
     el.hubEyebrow.style.color =
       isLive || delta === 0
-        ? ALPINE_COLORS.textPrimary
+        ? pal.textPrimary
         : delta < 0
-          ? ALPINE_COLORS.pastDeltaGrey
-          : ALPINE_COLORS.accent;
+          ? pal.pastDeltaColor
+          : pal.accent;
     el.hubClock.textContent = formatClock(minute);
 
     el.hubSub.innerHTML = '';
@@ -1229,17 +1425,12 @@
       t.textContent = activeReminder.title;
       const w = document.createElement('div');
       w.className = 'hub-event-when';
-      w.style.color = ALPINE_COLORS.reminderDot;
+      w.style.color = pal.reminderDot;
       w.textContent = formatClock(activeReminder.dueMinute);
       el.hubSub.append(t, w);
-    } else if (nextUpcoming) {
-      const h = document.createElement('div');
-      h.className = 'hub-next-hint';
-      h.textContent = `Next \u00B7 ${formatClock(nextUpcoming.startMinute)}`;
-      el.hubSub.appendChild(h);
     }
 
-    // Solar countdown view
+    // Center Hub: Solar View
     const sr = solarDay.sunriseMinute;
     const ss = solarDay.sunsetMinute;
     if (sr !== null && minute < sr) {
@@ -1256,8 +1447,18 @@
       el.solarCountdownPrimary.textContent = formatDuration(untilNext);
       el.solarCountdownSecondary.textContent = `at ${formatClock(sr)}`;
     }
+    const sunSign = elev >= 0 ? '+' : '\u2212';
+    el.solarAngleReadout.textContent = `Sun ${sunSign}${Math.abs(elev).toFixed(1)}\u00B0`;
 
-    // Top daylight status & astro whisper (matches TodayScreen.tsx)
+    // Center Hub: Lunar View
+    el.hubMoonBacking.setAttribute('fill', pal.moonBackingFill);
+    el.hubMoonBacking.setAttribute('stroke', pal.moonBackingStroke);
+    el.hubMoonLit.setAttribute('fill', pal.isLight ? '#1E293B' : '#F4F8FF');
+    el.hubMoonLit.setAttribute('d', describeMoonLitPath(17, 17, 11.5, moon.phase));
+    el.hubLunarPhase.textContent = moon.phaseName;
+    el.hubLunarMeta.textContent = `${Math.round(moon.illumination * 100)}% lit`;
+
+    // Top daylight status
     if (sr !== null && ss !== null) {
       if (minute < sr) {
         el.daylightStatus.textContent = `Sunrise in ${formatDuration(sr - minute)}`;
@@ -1268,20 +1469,16 @@
       }
     }
 
-    const phase = classifySolarPhase(elev);
-    const sunSign = elev >= 0 ? '+' : '\u2212';
-    const illumPct = Math.round(moon.illumination * 100);
-    el.astroWhisper.textContent = `${phase}  \u00B7  Sun ${sunSign}${Math.abs(elev).toFixed(1)}\u00B0  \u00B7  ${moon.phaseName} ${illumPct}%`;
+    // Schedule glance row & footer sunrise/sunset vs Return to now
+    renderScheduleGlance(minute, activeEvents, activeReminder, pal);
 
-    // Footer sunrise/sunset vs NOW return pill
     el.solarTimesRow.classList.toggle('is-hidden', isManual);
     el.returnNowBtn.classList.toggle('is-hidden', !isManual);
     if (isManual) {
-      el.nowClockReadout.textContent = formatClock(currentMinute);
-      el.nowArrowLeft.classList.toggle('is-hidden', !(minute - currentMinute >= 1));
-      el.nowArrowRight.classList.toggle('is-hidden', !(currentMinute - minute >= 1));
+      el.returnNowIcon.classList.toggle('is-forward', currentMinute - minute >= 1);
     }
 
+    const phase = classifySolarPhase(elev);
     el.dialInteractive.setAttribute('aria-valuenow', String(Math.round(minute)));
     el.dialInteractive.setAttribute('aria-valuetext', `${formatClock(minute)}, ${phase}`);
   }
@@ -1299,10 +1496,16 @@
     hubMode = target;
     el.hubClockView.classList.toggle('is-hidden', hubMode !== 'clock');
     el.hubSolarView.classList.toggle('is-hidden', hubMode !== 'solar');
+    el.hubLunarView.classList.toggle('is-hidden', hubMode !== 'lunar');
 
-    if (hubMode === 'solar') {
-      hubResetTimer = setTimeout(() => setHubMode('clock'), 5000);
+    if (hubMode !== 'clock') {
+      hubResetTimer = setTimeout(() => setHubMode('clock'), HUB_AUTO_RESET_MS);
     }
+  }
+
+  function cycleHubMode() {
+    const next = hubMode === 'clock' ? 'solar' : hubMode === 'solar' ? 'lunar' : 'clock';
+    setHubMode(next);
   }
 
   function returnToNow() {
@@ -1312,7 +1515,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // Pointer & Keyboard Scrubbing on Dial Rim
+  // Pointer & Keyboard Scrubbing
   // --------------------------------------------------------------------------
 
   let dragZone = 'none';
@@ -1386,7 +1589,7 @@
     function endDrag(evt) {
       if (evt.pointerId !== activePointerId) return;
       if (dragZone === 'center') {
-        setHubMode(hubMode === 'clock' ? 'solar' : 'clock');
+        cycleHubMode();
       }
       dragZone = 'none';
       activePointerId = null;
@@ -1409,7 +1612,7 @@
         renderAll();
       } else if (evt.key === 'Enter' || evt.key === ' ') {
         evt.preventDefault();
-        setHubMode(hubMode === 'clock' ? 'solar' : 'clock');
+        cycleHubMode();
       } else if (evt.key === 'Escape' || evt.key === 'r' || evt.key === 'R') {
         returnToNow();
       }
@@ -1419,7 +1622,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // Subtle Ambient Loops (Paused off-screen & under prefers-reduced-motion)
+  // Subtle Ambient Loops (Alpine theme only; paused off-screen & reduced motion)
   // --------------------------------------------------------------------------
 
   function initAmbientEffects() {
@@ -1430,10 +1633,9 @@
     let lastAuroraIdx = -1;
 
     function isActive() {
-      return heroVisible && !document.hidden;
+      return activeTheme === 'alpine' && heroVisible && !document.hidden;
     }
 
-    // 1. Sporadic star scintillation (StarShineLayer.tsx)
     function scheduleStarGlint() {
       setTimeout(() => {
         if (isActive() && lastStarOpacity > 0.2 && brightStars.length > 0) {
@@ -1459,7 +1661,7 @@
           const start = performance.now();
           function step(now) {
             const elapsed = now - start;
-            if (elapsed > 900 || lastStarOpacity <= 0.2) {
+            if (elapsed > 900 || lastStarOpacity <= 0.2 || !isActive()) {
               el.starGlintGroup.setAttribute('opacity', '0');
               return;
             }
@@ -1475,7 +1677,6 @@
       }, 3000 + Math.random() * 3500);
     }
 
-    // 2. Transient Nordic Aurora wave (TransientAuroraLayer.tsx, elev <= -6.5)
     function scheduleAurora() {
       setTimeout(() => {
         if (isActive() && lastElevation <= -6.5) {
@@ -1514,7 +1715,6 @@
       }, 14000 + Math.random() * 18000);
     }
 
-    // 3. Occasional shooting star (ShootingStarLayer.tsx, elev <= -5.5)
     function scheduleMeteor() {
       setTimeout(() => {
         if (isActive() && lastElevation <= -5.5) {
@@ -1528,7 +1728,7 @@
 
           function step(now) {
             const t = (now - start) / 560;
-            if (t >= 1 || lastElevation > -5.5) {
+            if (t >= 1 || lastElevation > -5.5 || !isActive()) {
               el.meteorGroup.setAttribute('opacity', '0');
               return;
             }
@@ -1546,7 +1746,6 @@
       }, 18000 + Math.random() * 24000);
     }
 
-    // 4. Distant daytime bird flock (DistantBirdsLayer.tsx, elev >= -2.5)
     const flockMembers = [
       { x: 64, y: 12, s: 0.78, op: 1.0, phase: 0 },
       { x: 47, y: 4, s: 0.68, op: 0.9, phase: 1.2 },
@@ -1575,7 +1774,7 @@
           const fromLeft = Math.random() < 0.5;
           const startX = fromLeft ? -110 : 500;
           const endX = fromLeft ? 500 : -110;
-          const startY = 440 + Math.random() * 44;
+          const startY = 492 + Math.random() * 44;
           const driftY = (Math.random() - 0.5) * 26;
           const duration = 20000;
           const start = performance.now();
@@ -1627,6 +1826,7 @@
   initCTA();
   initAlpineScene();
   syncAlpineViewport();
+  initThemeSwitcher();
 
   el.todayEyebrow.textContent = formatTodayEyebrow(nowDate);
   if (solarDay.sunriseMinute !== null) {
@@ -1653,7 +1853,6 @@
     io.observe(el.heroStage);
   }
 
-  // Keep live clock synced every 30s when user isn't manually scrubbing
   setInterval(() => {
     const d = new Date();
     const m = d.getHours() * 60 + d.getMinutes();

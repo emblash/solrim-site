@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="alpine">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Solrim — 24-Hour Solar &amp; Lunar Calendar for iPhone</title>
+  <title>Solrim — 24-Hour Daylight Calendar for iPhone</title>
   <meta
     name="description"
-    content="Solrim frames your day around natural light. A 24-hour solar and lunar calendar timepiece for iPhone with two-way Apple Calendar sync, zero accounts, and zero tracking."
+    content="See your calendar alongside daylight, twilight, and night on one 24-hour clock. Works offline on iPhone with Apple Calendar, six widgets, and no data collection."
   />
   <link rel="canonical" href="https://solrim.app/" />
   <meta name="theme-color" content="#050812" />
@@ -14,24 +14,23 @@
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Solrim" />
-  <meta property="og:title" content="Solrim — 24-Hour Solar &amp; Lunar Calendar for iPhone" />
+  <meta property="og:title" content="Solrim — 24-Hour Daylight Calendar for iPhone" />
   <meta
     property="og:description"
-    content="A 24-hour solar and lunar calendar timepiece for iPhone. Live Alpine atmosphere, two-way Apple Calendar sync, 100% on-device."
+    content="Your day, framed by natural light. Works offline on iPhone with Apple Calendar, six widgets, and no data collection."
   />
   <meta property="og:url" content="https://solrim.app/" />
   <!-- Uncomment when you add a 1200x630 social preview image to assets/og-image.png -->
   <!-- <meta property="og:image" content="https://solrim.app/assets/og-image.png" /> -->
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Solrim — 24-Hour Solar &amp; Lunar Calendar for iPhone" />
+  <meta name="twitter:title" content="Solrim — 24-Hour Daylight Calendar for iPhone" />
   <meta
     name="twitter:description"
-    content="Your day, framed by natural light. 100% local on iPhone with zero accounts and zero tracking."
+    content="See your calendar alongside daylight, twilight, and night on one 24-hour clock. Works offline with no account needed."
   />
   <!-- <meta name="twitter:image" content="https://solrim.app/assets/og-image.png" /> -->
 
-  <!-- Inline SVG Favicon (replace or supplement with assets/apple-touch-icon.png once ready) -->
   <link
     rel="icon"
     type="image/svg+xml"
@@ -47,14 +46,14 @@
       "name": "Solrim",
       "operatingSystem": "iOS",
       "applicationCategory": "ProductivityApplication",
-      "description": "A 24-hour solar and lunar calendar timepiece for iPhone with live Alpine atmosphere, two-way Apple Calendar sync, zero accounts, and zero tracking.",
+      "description": "A 24-hour daylight calendar for iPhone that pairs your Apple Calendar with local sunrise, sunset, and moon phases. Works offline with no account needed and no data collected.",
       "url": "https://solrim.app/"
     }
   </script>
 </head>
 <body>
   <div id="top" class="hero-stage">
-    <!-- Living Alpine Horizon Backdrop -->
+    <!-- Living Alpine Backdrop -->
     <div class="sky-backdrop" aria-hidden="true">
       <svg
         id="alpine-svg"
@@ -138,80 +137,68 @@
           </radialGradient>
 
           <clipPath id="nearTerrainClip">
-            <rect x="-1400" y="590" width="3200" height="290" />
+            <rect x="-1400" y="620" width="3200" height="270" />
           </clipPath>
         </defs>
 
-        <!-- Sky Vertical Ramp -->
         <rect x="-1600" y="-200" width="3600" height="1100" fill="url(#skyGrad)" />
 
-        <!-- Elliptical Solar Scatter -->
         <ellipse
           id="sunScatter"
           cx="196.5"
-          cy="590"
+          cy="622"
           rx="230"
           ry="272"
           fill="url(#sunScatterGrad)"
         />
 
-        <!-- Constellations & Field Stars -->
         <g id="starsGroup" opacity="0"></g>
         <g id="starGlintGroup" opacity="0"></g>
 
-        <!-- Transient Aurora Wash (night only) -->
         <g id="auroraGroup" opacity="0">
           <ellipse cx="140" cy="180" rx="220" ry="135" fill="url(#auroraPrimary)" />
           <ellipse cx="268" cy="148" rx="195" ry="120" fill="url(#auroraSecondary)" />
         </g>
 
-        <!-- Occasional Shooting Star (night only) -->
         <g id="meteorGroup" opacity="0">
           <line x1="0" y1="0" x2="72" y2="0" stroke="url(#meteorFade)" stroke-width="1.4" stroke-linecap="round" />
           <circle cx="72" cy="0" r="1.35" fill="#FFFFFF" />
         </g>
 
-        <!-- True Geo-Moon -->
         <g id="moonGroup">
           <circle id="moonHalo" cx="196.5" cy="240" r="42" fill="url(#moonHaloGrad)" opacity="0" />
           <circle id="moonEarthshine" cx="196.5" cy="240" r="13.5" fill="#D7E8FF" opacity="0" />
           <path id="moonLit" d="" fill="#F4F8FF" opacity="0" />
         </g>
 
-        <!-- Sun Disc & Corona -->
         <g id="sunGroup" opacity="0">
           <circle id="sunCorona" cx="196.5" cy="240" r="52" fill="url(#sunCoronaGrad)" />
           <circle id="sunDisc" cx="196.5" cy="240" r="14.5" fill="#FFFDF4" />
         </g>
 
-        <!-- Plane 3: Far Alpine Peaks & Sunlit Facets -->
         <g id="farPeaksLayer">
           <path id="farPeaksFill" fill="#1C2D49" />
           <g id="farFacetsGroup" opacity="0.48"></g>
           <path id="farPeaksRim" fill="none" stroke="url(#farRimGrad)" stroke-width="1.1" />
         </g>
 
-        <!-- Plane 4: Daytime Birds & Mid-Ridge Pine -->
         <g id="birdsGroup" opacity="0"></g>
         <g id="foliageMidGroup"></g>
 
-        <!-- Plane 5: Mid Mountain Ridge -->
         <g id="midRidgeLayer">
           <path id="midRidgeFill" fill="#132037" />
           <path id="midRidgeRim" fill="none" stroke="url(#midRimGrad)" stroke-width="1.25" />
         </g>
 
-        <!-- Plane 6: Near-Ridge Pine -->
         <g id="foliageNearGroup"></g>
 
-        <!-- Plane 7: Near Timberline Ridge & Subtle Lunar Bounce -->
         <g id="nearRidgeLayer">
           <path id="nearRidgeFill" fill="#0D1728" />
           <g clip-path="url(#nearTerrainClip)">
             <ellipse
               id="lunarBounce"
               cx="196.5"
-              cy="630"
+              cy="662"
               rx="180"
               ry="110"
               fill="url(#lunarBounceGrad)"
@@ -220,10 +207,8 @@
           <path id="nearRidgeRim" fill="none" stroke="url(#nearRimGrad)" stroke-width="1.35" />
         </g>
 
-        <!-- Plane 8: Closest Foreground Pine -->
         <g id="foliageFgGroup"></g>
 
-        <!-- Plane 9: Foreground Stage -->
         <g id="foregroundLayer">
           <path id="foregroundFill" fill="#080F1B" />
           <path id="foregroundRim" fill="none" stroke="url(#fgRimGrad)" stroke-width="1.1" />
@@ -248,8 +233,7 @@
         <p class="eyebrow">SOLRIM FOR IPHONE</p>
         <h1>Your day, framed by natural light.</h1>
         <p class="hero-lead">
-          A 24-hour solar and lunar calendar timepiece that maps your Apple Calendar
-          onto daylight, twilight, and night—strictly on your device.
+          See your calendar alongside daylight, twilight, and night—all on one 24-hour clock.
         </p>
 
         <div class="cta-row">
@@ -257,7 +241,7 @@
             id="primary-cta"
             class="cta-button"
             href="#app-store"
-            aria-label="Download Solrim on the App Store"
+            aria-label="Solrim on the App Store"
           >
             <svg class="apple-mark" width="16" height="19" viewBox="0 0 16 19" aria-hidden="true">
               <path
@@ -269,10 +253,10 @@
           </a>
         </div>
 
-        <p class="hero-trust">100% local on iOS &middot; Zero accounts &middot; Zero tracking</p>
+        <p class="hero-trust">Works offline &middot; No account needed &middot; No data collected</p>
       </div>
 
-      <!-- Interactive 24h Dial Replica -->
+      <!-- Interactive 24h Dial -->
       <div class="dial-stage">
         <div class="dial-top-readout">
           <div id="today-eyebrow" class="today-eyebrow">TODAY</div>
@@ -284,7 +268,7 @@
           class="dial-shell"
           role="slider"
           tabindex="0"
-          aria-label="Interactive 24-hour solar dial preview. Drag around the ring or press arrow keys to scrub through the day."
+          aria-label="Interactive 24-hour daylight clock preview. Drag around the ring or press arrow keys to move through the day."
           aria-valuemin="0"
           aria-valuemax="1440"
           aria-valuenow="720"
@@ -303,32 +287,21 @@
               </radialGradient>
             </defs>
 
-            <!-- Backing disc -->
             <circle id="dialBacking" cx="170" cy="170" r="139.7" fill="rgba(6, 11, 22, 0.42)" stroke="rgba(255, 255, 255, 0.14)" stroke-width="1" />
-
-            <!-- Static solar geometry (rebuilt per day) -->
             <g id="dialStaticLayer"></g>
-
-            <!-- Sample calendar arcs & reminder dot -->
             <g id="dialScheduleLayer"></g>
 
-            <!-- Color-matched hub aperture when focused on a sample item -->
             <g id="dialHubGlowGroup" opacity="0">
               <circle cx="170" cy="170" r="78" fill="url(#dialHubFocusGlow)" />
               <circle id="hubGlowRing" cx="170" cy="170" r="76.4" fill="none" stroke="#60A5FA" stroke-width="0.95" opacity="0.34" />
             </g>
 
-            <!-- Wake/sleep ring -->
             <g id="dialWakeLayer"></g>
-
-            <!-- Real-now ghost marker when scrubbing manually -->
             <g id="dialRealNowGroup" opacity="0"></g>
-
-            <!-- Active needle or inspecting loupe reticle -->
             <g id="dialNeedleGroup"></g>
           </svg>
 
-          <!-- Center Hub -->
+          <!-- Center Hub (Clock / Solar / Lunar) -->
           <div id="dial-hub" class="dial-hub" aria-live="polite">
             <div id="hub-clock-view" class="hub-view">
               <div class="hub-sync-row">
@@ -343,12 +316,23 @@
               <div id="solar-countdown-eyebrow" class="hub-eyebrow hub-eyebrow-gold">SUNSET IN</div>
               <div id="solar-countdown-primary" class="hub-solar-primary">3h 20m</div>
               <div id="solar-countdown-secondary" class="hub-solar-secondary">at 16:30</div>
+              <div id="solar-angle-readout" class="hub-solar-angle">Sun +18.2&deg;</div>
+            </div>
+
+            <div id="hub-lunar-view" class="hub-view is-hidden">
+              <svg class="hub-moon-svg" width="32" height="32" viewBox="0 0 34 34" aria-hidden="true">
+                <circle id="hub-moon-backing" cx="17" cy="17" r="11.5" fill="rgba(255, 255, 255, 0.1)" stroke="rgba(255, 255, 255, 0.2)" stroke-width="0.9" />
+                <path id="hub-moon-lit" d="" fill="#F4F8FF" />
+              </svg>
+              <div id="hub-lunar-phase" class="hub-lunar-phase">Waxing Gibbous</div>
+              <div id="hub-lunar-meta" class="hub-lunar-meta">78% lit</div>
             </div>
           </div>
         </div>
 
         <div class="dial-footer">
-          <div id="astro-whisper" class="astro-whisper">&nbsp;</div>
+          <div id="schedule-glance" class="schedule-glance"></div>
+
           <div class="dial-footer-slot">
             <div id="solar-times-row" class="solar-times-row">
               <span id="sunrise-readout">&uarr; 07:30</span>
@@ -356,26 +340,54 @@
               <span id="sunset-readout">&darr; 16:20</span>
             </div>
 
-            <button id="return-now-btn" type="button" class="now-return-pill is-hidden">
-              <span id="now-arrow-left" class="now-arrow is-hidden">&larr;</span>
-              <span class="now-dot"></span>
-              <span class="now-label">NOW</span>
-              <span class="now-sep">&middot;</span>
-              <span id="now-clock-readout" class="now-clock">12:00</span>
-              <span id="now-arrow-right" class="now-arrow is-hidden">&rarr;</span>
+            <button id="return-now-btn" type="button" class="return-now-btn is-hidden">
+              <svg id="return-now-icon" class="return-now-icon" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="M3.2 7.5A4.9 4.9 0 1 1 4.6 11.4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M3.2 4.2v3.3h3.3"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>Return to now</span>
             </button>
           </div>
-          <p class="dial-hint">Drag the rim to scrub the sky &middot; Tap center for countdown</p>
+
+          <p class="dial-hint">Drag the ring to look ahead &middot; Tap center for sun &amp; moon</p>
+
+          <!-- Quiet Theme Switcher -->
+          <div class="theme-switcher" role="radiogroup" aria-label="Preview theme">
+            <button type="button" class="theme-option is-active" role="radio" aria-checked="true" data-theme-choice="alpine">
+              Alpine
+            </button>
+            <span class="theme-sep" aria-hidden="true">&middot;</span>
+            <button type="button" class="theme-option" role="radio" aria-checked="false" data-theme-choice="dark">
+              Dark
+            </button>
+            <span class="theme-sep" aria-hidden="true">&middot;</span>
+            <button type="button" class="theme-option" role="radio" aria-checked="false" data-theme-choice="light">
+              Light
+            </button>
+          </div>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- Editorial Body -->
+  <!-- Main Content -->
   <main class="page-main">
     <section id="features" class="spec-section" aria-labelledby="features-heading">
       <div class="section-header">
-        <p class="eyebrow">DESIGNED AS AN INSTRUMENT</p>
+        <p class="eyebrow">OVERVIEW</p>
         <h2 id="features-heading">Everything in one 24-hour frame.</h2>
       </div>
 
@@ -383,12 +395,10 @@
         <li class="spec-item">
           <span class="spec-num" aria-hidden="true">01</span>
           <div class="spec-body">
-            <h3>24-hour solar geometry</h3>
+            <h3>Your whole day in one ring</h3>
             <p>
-              The outer ring continuously shifts in hue and weight from deep night through
-              nautical and civil twilight to golden hour and midday. Sunrise and sunset ticks,
-              past-hour dimming, a dashed wake/sleep window, and a swipe-up day magnifier keep
-              the full day legible at a glance.
+              See daylight, sunset, sleep hours, and your schedule at a glance. Drag the ring
+              to scrub through the day, or swipe up for a closer 5-minute view.
             </p>
           </div>
         </li>
@@ -396,12 +406,10 @@
         <li class="spec-item">
           <span class="spec-num" aria-hidden="true">02</span>
           <div class="spec-body">
-            <h3>Living Alpine atmosphere &amp; clean static themes</h3>
+            <h3>Three calm themes</h3>
             <p>
-              Real-time solar elevation drives layered mountain silhouettes, sunlit peak facets,
-              Northern Hemisphere constellations, true lunar phase illumination, directional
-              moonlight along ridge crests, and elevation-gated aurora, meteors, and birds.
-              Switch anytime to <strong>Dark Clean</strong> or <strong>High Contrast</strong>.
+              Watch the <strong>Alpine</strong> sky shift naturally from dawn to night, or switch
+              anytime to clean <strong>Dark</strong> or <strong>Light</strong>.
             </p>
           </div>
         </li>
@@ -409,12 +417,10 @@
         <li class="spec-item">
           <span class="spec-num" aria-hidden="true">03</span>
           <div class="spec-body">
-            <h3>Two-way Apple Calendar, natively</h3>
+            <h3>Works with Apple Calendar</h3>
             <p>
-              Connect your existing iOS calendars through Apple&rsquo;s EventKit framework.
-              Overlapping events stack cleanly onto concentric lanes, all-day and multi-day
-              events sit unobtrusively above the dial, and local reminders mark exact moments
-              in daylight or twilight.
+              Connects directly to the calendars already on your iPhone—including iCloud, Google,
+              and Outlook—with your reminders in the same view.
             </p>
           </div>
         </li>
@@ -422,89 +428,58 @@
         <li class="spec-item">
           <span class="spec-num" aria-hidden="true">04</span>
           <div class="spec-body">
-            <h3>Zero infrastructure by design</h3>
+            <h3>Home &amp; Lock Screen widgets</h3>
             <p>
-              Solrim runs completely offline on your iPhone. There is no account creation, no
-              remote server, no analytics SDK, and no background telemetry. Your coordinates
-              and schedule never leave your device.
+              Six live widgets keep your schedule, sunrise and sunset times, upcoming hours,
+              and tonight&rsquo;s moon phase one glance away.
             </p>
           </div>
         </li>
       </ol>
     </section>
 
-    <!--
-      ========================================================================
-      WIDGETS SHOWCASE (Ready when your iOS widgets & screenshots are shipped)
-      1. Drop your widget PNGs into /assets/ (e.g., widget-small.png, widget-medium.png)
-      2. Uncomment the section below and commit to GitHub.
-      ========================================================================
-    <section id="widgets" class="widgets-section" aria-labelledby="widgets-heading">
-      <div class="section-header">
-        <p class="eyebrow">HOME &amp; LOCK SCREEN</p>
-        <h2 id="widgets-heading">Natural light at a glance.</h2>
-      </div>
-      <div class="widgets-grid">
-        <figure class="widget-frame">
-          <img src="assets/widget-small.png" alt="Solrim small Home Screen widget showing the 24-hour solar dial" loading="lazy" />
-          <figcaption>Small solar dial</figcaption>
-        </figure>
-        <figure class="widget-frame">
-          <img src="assets/widget-medium.png" alt="Solrim medium Home Screen widget showing upcoming calendar events and daylight remaining" loading="lazy" />
-          <figcaption>Medium dial &amp; upcoming schedule</figcaption>
-        </figure>
-      </div>
-    </section>
-    -->
-
     <section id="privacy" class="glass-panel" aria-labelledby="privacy-heading">
       <h2 id="privacy-heading">Privacy Policy</h2>
       <p class="policy-callout">
-        <strong>Solrim does not collect, store, share, or sell any personal data.</strong>
-        Everything happens locally on your device.
+        <strong>Solrim does not collect, store, or share any of your data.</strong>
+        Everything stays on your iPhone and works offline.
       </p>
 
-      <h3>No Accounts, Servers, or Tracking</h3>
+      <h3>No Accounts or Tracking</h3>
       <p>
-        Solrim does not require registration and does not operate a backend server.
-        The app contains no third-party analytics SDKs, no advertising frameworks, and
-        no behavioral tracking of any kind.
+        You do not need an account to use Solrim. The app has no ads, no analytics,
+        and does not send your information to any server.
       </p>
 
-      <h3>On-Device Permissions</h3>
+      <h3>iPhone Permissions</h3>
       <p>
-        Solrim requests optional iOS system permissions strictly to power local
-        features on your iPhone:
+        Solrim only asks for optional permissions to power features directly on your phone:
       </p>
       <ul>
         <li>
-          <strong>Location (When In Use):</strong> Used solely on-device to calculate
-          exact local sunrise, sunset, twilight elevation, and lunar phase for your
-          coordinates. Your location never leaves your phone.
+          <strong>Location:</strong> Used on your iPhone to calculate accurate local sunrise,
+          sunset, and moon times. Your location is never shared or stored off your device.
         </li>
         <li>
-          <strong>Apple Calendar:</strong> Optional two-way access through Apple&rsquo;s
-          EventKit framework so Solrim can display and edit your existing device
-          calendars on the 24-hour dial. Calendar data stays strictly on your device
-          and your chosen calendar provider (such as iCloud).
+          <strong>Apple Calendar:</strong> Optional access so Solrim can show and edit the
+          calendars already set up on your iPhone. Your calendar stays strictly between your
+          device and your chosen calendar provider (such as iCloud).
         </li>
         <li>
-          <strong>Notifications:</strong> Used solely to schedule local on-device
-          reminders and optional sunrise/sunset alerts through iOS.
+          <strong>Notifications:</strong> Used only to deliver reminders and optional sunrise
+          or sunset alerts you turn on in Settings.
         </li>
       </ul>
 
-      <h3>Local Storage &amp; Deletion</h3>
+      <h3>Your Data on Your Device</h3>
       <p>
-        Your preferences, sleep window settings, and local reminders are stored only in
-        your iPhone&rsquo;s local app storage. Deleting Solrim removes all locally stored
-        app data from your device.
+        Your settings, sleep schedule, and reminders are saved only on your iPhone.
+        Deleting Solrim removes all of its saved app data.
       </p>
 
-      <h3>Changes to This Policy</h3>
+      <h3>Updates</h3>
       <p>
-        If this policy is ever updated, the revised version will be posted on this page
-        with an updated effective date.
+        If this policy changes, the updated version will be posted on this page with a new date.
       </p>
 
       <p class="panel-meta">Effective date: December 2026</p>
@@ -513,16 +488,15 @@
     <section id="support" class="glass-panel" aria-labelledby="support-heading">
       <h2 id="support-heading">Support</h2>
       <p>
-        Need help with Apple Calendar sync, notifications, themes, or anything else in
-        Solrim? Send a message directly and include your iPhone model and iOS version
-        if you are reporting a bug.
+        Questions about Apple Calendar sync, widgets, notifications, or anything else in
+        Solrim? Send an email and include your iPhone model and iOS version if you are
+        reporting an issue.
       </p>
       <a class="contact-link" href="mailto:feedback@solrim.app">
         feedback@solrim.app
       </a>
       <p class="panel-meta">
-        Note: Solrim runs completely offline. Support emails are used only to respond
-        to your inquiry and are never shared with third parties.
+        Support emails are used only to reply to you and are never shared with anyone else.
       </p>
     </section>
   </main>

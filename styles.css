@@ -1,14 +1,15 @@
 /* ==========================================================================
-   Solrim Web — Alpine Horizon Design System
-   Mirrors buildAlpineOpticalPalette, TodayScreen.tsx, and DaylightDial.tsx
+   Solrim Web — Alpine, Dark & Light Design System
    ========================================================================== */
 
 :root {
-  --fg-anchor: #080f1b;
+  --alpine-fg: #080f1b;
+  --page-bg: var(--alpine-fg);
+
   --surface: rgba(10, 16, 28, 0.56);
-  --surface-solid: rgba(8, 17, 30, 0.92);
+  --surface-hover: rgba(14, 24, 42, 0.72);
   --border: rgba(255, 255, 255, 0.14);
-  --border-strong: rgba(255, 255, 255, 0.22);
+  --border-strong: rgba(255, 255, 255, 0.24);
 
   --text-primary: #ffffff;
   --text-secondary: rgba(241, 246, 252, 0.84);
@@ -19,8 +20,49 @@
   --wake: #7dd3fc;
   --reminder: #4ade80;
 
+  --cta-bg: #ffffff;
+  --cta-ink: #08111e;
+  --cta-pending-bg: rgba(8, 17, 30, 0.62);
+  --cta-pending-ink: #ffffff;
+  --return-bg: rgba(10, 22, 38, 0.72);
+
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
     "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+html[data-theme="dark"] {
+  --page-bg: #000000;
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-hover: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.13);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  --cta-pending-bg: rgba(255, 255, 255, 0.07);
+  --return-bg: rgba(255, 255, 255, 0.08);
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --page-bg: #ffffff;
+  --surface: #f8fafc;
+  --surface-hover: #f1f5f9;
+  --border: rgba(9, 13, 22, 0.12);
+  --border-strong: rgba(9, 13, 22, 0.22);
+
+  --text-primary: #090d16;
+  --text-secondary: rgba(9, 13, 22, 0.76);
+  --text-muted: rgba(9, 13, 22, 0.52);
+
+  --accent: #d97706;
+  --golden: #d97706;
+  --wake: #0284c7;
+  --reminder: #16a34a;
+
+  --cta-bg: #090d16;
+  --cta-ink: #ffffff;
+  --cta-pending-bg: #f1f5f9;
+  --cta-pending-ink: #090d16;
+  --return-bg: #f1f5f9;
+  color-scheme: light;
 }
 
 *,
@@ -33,19 +75,19 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--fg-anchor);
+  background-color: var(--page-bg);
   color-scheme: dark;
 }
 
 body {
-  background-color: var(--fg-anchor);
+  background-color: var(--page-bg);
   color: var(--text-primary);
   font-family: var(--font-sans);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
-  transition: background-color 0.25s ease;
+  transition: background-color 0.25s ease, color 0.2s ease;
 }
 
 a {
@@ -70,6 +112,13 @@ a {
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.28s ease;
+}
+
+html[data-theme="dark"] .sky-backdrop,
+html[data-theme="light"] .sky-backdrop {
+  opacity: 0;
 }
 
 .alpine-svg {
@@ -78,18 +127,16 @@ a {
   height: 100%;
 }
 
-/* Smooth transition from foreground ridge into body scroll surface */
 .hero-bottom-seam {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
   height: 96px;
-  background: linear-gradient(to bottom, transparent 0%, var(--fg-anchor) 100%);
+  background: linear-gradient(to bottom, transparent 0%, var(--alpine-fg) 100%);
   pointer-events: none;
 }
 
-/* Subtle pine breeze animation (matches FoliageBreezeLayer.tsx) */
 .pine-sway-mid {
   transform-box: view-box;
   animation: pineSwayMid 14s ease-in-out infinite;
@@ -171,14 +218,14 @@ a {
 }
 
 /* ==========================================================================
-   Hero Layout (Mobile-First, Side-by-Side on Desktop)
+   Hero Layout
    ========================================================================== */
 
 .hero-content {
   width: 100%;
   max-width: 1040px;
   margin: auto;
-  padding: 12px 22px 64px;
+  padding: 12px 22px 56px;
   display: grid;
   grid-template-columns: 1fr;
   gap: 28px;
@@ -187,7 +234,7 @@ a {
 
 .hero-copy {
   text-align: center;
-  max-width: 500px;
+  max-width: 480px;
   margin: 0 auto;
 }
 
@@ -230,18 +277,18 @@ a {
   min-height: 46px;
   padding: 0 22px;
   border-radius: 999px;
-  background: #ffffff;
-  color: #08111e;
+  background: var(--cta-bg);
+  color: var(--cta-ink);
   font-size: 14.5px;
   font-weight: 600;
   letter-spacing: -0.01em;
   text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  transition: transform 0.14s ease, opacity 0.16s ease, background-color 0.16s ease;
+  border: 1px solid var(--cta-bg);
+  transition: transform 0.14s ease, opacity 0.16s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .cta-button:hover {
-  opacity: 0.92;
+  opacity: 0.9;
 }
 
 .cta-button:active {
@@ -249,8 +296,8 @@ a {
 }
 
 .cta-button.is-pending {
-  background: rgba(8, 17, 30, 0.62);
-  color: var(--text-primary);
+  background: var(--cta-pending-bg);
+  color: var(--cta-pending-ink);
   border-color: var(--border-strong);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -269,12 +316,12 @@ a {
 .hero-trust {
   font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   color: var(--text-muted);
 }
 
 /* ==========================================================================
-   Interactive DaylightDial Replica
+   Interactive 24-Hour Dial
    ========================================================================== */
 
 .dial-stage {
@@ -351,6 +398,10 @@ a {
 
 .hub-view {
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   transition: opacity 0.16s ease, transform 0.16s ease;
 }
 
@@ -377,10 +428,6 @@ a {
   opacity: 0.9;
 }
 
-.hub-live-dot.is-hidden {
-  display: none;
-}
-
 .hub-eyebrow {
   font-size: 9.5px;
   font-weight: 700;
@@ -404,7 +451,7 @@ a {
 }
 
 .hub-solar-primary {
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 600;
   line-height: 1.16;
   letter-spacing: -0.02em;
@@ -420,9 +467,36 @@ a {
   font-variant-numeric: tabular-nums;
 }
 
+.hub-solar-angle {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hub-moon-svg {
+  margin-bottom: 4px;
+}
+
+.hub-lunar-phase {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.hub-lunar-meta {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
 .hub-sub {
   margin-top: 3px;
-  min-height: 26px;
+  min-height: 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -447,35 +521,95 @@ a {
   margin-top: 1px;
 }
 
-.hub-next-hint {
-  font-size: 10px;
-  font-weight: 500;
-  color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
-  margin-top: 2px;
-}
-
+/* Dial Footer */
 .dial-footer {
   margin-top: 8px;
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
-.astro-whisper {
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.03em;
+.schedule-glance {
+  min-height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.glance-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  background: transparent;
+  border: 0;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.glance-btn:hover {
+  opacity: 0.78;
+}
+
+.glance-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.glance-rem-ring {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid var(--reminder);
+  flex-shrink: 0;
+}
+
+.glance-eyebrow {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.glance-eyebrow.is-live {
+  color: var(--accent);
+}
+
+.glance-time {
+  font-size: 12px;
+  font-weight: 600;
   color: var(--text-secondary);
-  opacity: 0.72;
   font-variant-numeric: tabular-nums;
-  text-align: center;
+  flex-shrink: 0;
+}
+
+.glance-title {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.glance-empty {
+  font-size: 12px;
+  color: var(--text-muted);
 }
 
 .dial-footer-slot {
-  min-height: 32px;
+  min-height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -495,63 +629,88 @@ a {
   color: var(--text-muted);
 }
 
-.now-return-pill {
+.return-now-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(10, 22, 38, 0.74);
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  background: var(--return-bg);
   border: 1px solid var(--border);
   color: var(--text-primary);
   font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
   cursor: pointer;
   transition: opacity 0.15s ease, transform 0.14s ease, border-color 0.16s ease;
 }
 
-.now-return-pill:hover {
+.return-now-btn:hover {
   border-color: var(--border-strong);
 }
 
-.now-return-pill:active {
+.return-now-btn:active {
   transform: scale(0.97);
 }
 
-.now-dot {
-  width: 5.5px;
-  height: 5.5px;
-  border-radius: 50%;
-  background: var(--text-primary);
+.return-now-icon {
+  flex-shrink: 0;
+  transition: transform 0.18s ease;
 }
 
-.now-label {
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-}
-
-.now-sep {
-  font-size: 11px;
-  color: var(--text-muted);
-}
-
-.now-clock {
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  font-variant-numeric: tabular-nums;
-}
-
-.now-arrow {
-  font-size: 12px;
-  color: var(--text-secondary);
+.return-now-icon.is-forward {
+  transform: scaleX(-1);
 }
 
 .dial-hint {
   font-size: 11px;
   color: var(--text-muted);
   text-align: center;
-  margin-top: 2px;
+}
+
+/* Understated Theme Switcher */
+.theme-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.theme-option {
+  background: transparent;
+  border: 0;
+  padding: 3px 4px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.16s ease;
+}
+
+.theme-option:hover {
+  color: var(--text-secondary);
+}
+
+.theme-option.is-active {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.theme-option:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.theme-sep {
+  font-size: 11px;
+  color: var(--text-muted);
+  opacity: 0.5;
+  user-select: none;
 }
 
 .is-hidden {
@@ -594,7 +753,7 @@ a {
   display: grid;
   grid-template-columns: 36px 1fr;
   gap: 14px;
-  padding: 24px 0;
+  padding: 22px 0;
   border-bottom: 1px solid var(--border);
 }
 
@@ -608,16 +767,16 @@ a {
 }
 
 .spec-body h3 {
-  font-size: 16.5px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--text-primary);
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 
 .spec-body p {
   font-size: 14.5px;
-  line-height: 1.65;
+  line-height: 1.62;
   color: var(--text-secondary);
 }
 
@@ -626,41 +785,8 @@ a {
   font-weight: 600;
 }
 
-/* Ready styles for future Widgets section (uncomment HTML when assets exist) */
-.widgets-section {
-  padding: 12px 0 48px;
-}
-
-.widgets-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
-}
-
-.widget-frame {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 18px;
-  text-align: center;
-}
-
-.widget-frame img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 14px;
-}
-
-.widget-frame figcaption {
-  margin-top: 12px;
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--text-muted);
-}
-
 /* ==========================================================================
-   Privacy & Support Panels (Matches TodayScreen bottom tray grammar)
+   Privacy & Support Panels
    ========================================================================== */
 
 .glass-panel {
@@ -670,6 +796,7 @@ a {
   padding: 28px 24px;
   margin-bottom: 22px;
   scroll-margin-top: 24px;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .glass-panel h2 {
@@ -783,7 +910,7 @@ a {
   .hero-content {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     gap: 48px;
-    padding: 20px 32px 72px;
+    padding: 20px 32px 64px;
   }
 
   .hero-copy {
