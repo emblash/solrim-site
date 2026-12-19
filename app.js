@@ -607,6 +607,7 @@
     midRidgeRim: document.getElementById('midRidgeRim'),
     foliageNearGroup: document.getElementById('foliageNearGroup'),
     nearRidgeFill: document.getElementById('nearRidgeFill'),
+    nearTerrainClip: document.getElementById('nearTerrainClip'),
     lunarBounce: document.getElementById('lunarBounce'),
     bounceStop0: document.getElementById('bounceStop0'),
     bounceStop1: document.getElementById('bounceStop1'),
@@ -699,8 +700,13 @@
     el.farPeaksRim.setAttribute('d', SCENE.farPeaksRim);
     el.midRidgeFill.setAttribute('d', SCENE.midRidgeRim + closeFloor);
     el.midRidgeRim.setAttribute('d', SCENE.midRidgeRim);
-    el.nearRidgeFill.setAttribute('d', SCENE.nearRidgeRim + closeFloor);
+    const nearRidgePath = SCENE.nearRidgeRim + closeFloor;
+    el.nearRidgeFill.setAttribute('d', nearRidgePath);
     el.nearRidgeRim.setAttribute('d', SCENE.nearRidgeRim);
+    if (el.nearTerrainClip) {
+      el.nearTerrainClip.innerHTML = '';
+      el.nearTerrainClip.appendChild(svgEl('path', { d: nearRidgePath }));
+    }
     el.foregroundFill.setAttribute('d', SCENE.foregroundRim + closeFloor);
     el.foregroundRim.setAttribute('d', SCENE.foregroundRim);
 
